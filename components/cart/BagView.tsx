@@ -48,10 +48,10 @@ export function BagView() {
           <h2 className="eyebrow">Order summary</h2>
           <dl className="mt-8 space-y-4 text-[0.875rem]">
             <div className="flex justify-between">
-              <dt className="text-graphite">Subtotal ({cart.count} {cart.count === 1 ? "piece" : "pieces"})</dt>
-              <dd>
-                <Price usd={subtotal} />
-              </dd>
+              <dt className="text-graphite">
+                {cart.count} {cart.count === 1 ? "piece" : "pieces"}
+              </dt>
+              <dd>{subtotal != null ? <Price usd={subtotal} /> : null}</dd>
             </div>
             <div className="flex justify-between gap-6">
               <dt className="text-graphite">Express delivery to {country.name}</dt>
@@ -65,12 +65,14 @@ export function BagView() {
               <dt className="text-graphite">Duties & taxes</dt>
               <dd className="text-right text-graphite">{country.eu ? "VAT included" : "Settled at checkout"}</dd>
             </div>
-            <div className="flex items-baseline justify-between border-t border-ink/15 pt-5">
-              <dt className="eyebrow">Total</dt>
-              <dd className="font-serif text-3xl">
-                <Price usd={subtotal} code />
-              </dd>
-            </div>
+            {subtotal != null && (
+              <div className="flex items-baseline justify-between border-t border-ink/15 pt-5">
+                <dt className="eyebrow">Total</dt>
+                <dd className="font-serif text-3xl">
+                  <Price usd={subtotal} code />
+                </dd>
+              </div>
+            )}
           </dl>
           <CheckoutButton className="mt-8" />
           <CountrySelect className="mt-8 max-w-full text-ink" label="Delivering to" />

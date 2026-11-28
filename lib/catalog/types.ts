@@ -60,8 +60,12 @@ export type Product = {
   category: string;
   /** Unisex pieces list both. */
   gender: Gender[];
-  /** Price in US dollars. Every order, to every destination, is charged in USD. */
-  price: number;
+  /**
+   * Price in US dollars — every order, to every destination, is charged in USD.
+   * Leave unset until pricing is decided: unpriced pieces can be browsed and
+   * added to the bag, but not paid for online (a client advisor can reserve them).
+   */
+  price?: number;
   sizes: Size[];
   variants: Variant[];
   tagline: string;

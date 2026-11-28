@@ -27,7 +27,7 @@ export function BagLine({ line, large }: { line: ResolvedLine; large?: boolean }
               {colours[line.colour].name} · Size {line.size}
             </p>
           </div>
-          <Price usd={line.product.price * line.qty} className="shrink-0 text-[0.8125rem]" />
+          <Price usd={line.product.price == null ? null : line.product.price * line.qty} className="shrink-0 text-[0.8125rem]" />
         </div>
         <div className="mt-4 flex items-center justify-between">
           <div className="flex items-center border border-ink/15" role="group" aria-label={`Quantity of ${line.product.name}`}>

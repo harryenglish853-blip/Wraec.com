@@ -1,7 +1,8 @@
 import { formatPrice } from "@/lib/currency";
 
-/** A price in US dollars. `code` appends "USD" where clarity matters (product, totals). */
-export function Price({ usd, className, code }: { usd: number; className?: string; code?: boolean }) {
+/** A price in US dollars; renders nothing until the piece is priced. `code` appends "USD" (product, totals). */
+export function Price({ usd, className, code }: { usd?: number | null; className?: string; code?: boolean }) {
+  if (usd == null) return null;
   return (
     <span className={className} data-currency="USD">
       {formatPrice(usd)}

@@ -43,10 +43,10 @@ window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
   if (path.startsWith("/api/checkout"))
     return json(
       {
-        error: "checkout_not_configured",
-        message: "This is a prototype — online payment opens once Stripe is connected. A client advisor can complete the order instead.",
+        error: "price_not_set",
+        message: "Pricing for Collection 001 is being finalised, and this prototype does not take payment. A client advisor can reserve these pieces for you.",
       },
-      503,
+      409,
     );
   if (path.startsWith("/api/newsletter") || path.startsWith("/api/contact")) return json({ ok: true, delivered: false });
   return realFetch(input, init);

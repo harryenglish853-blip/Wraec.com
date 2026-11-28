@@ -6,7 +6,8 @@ import type { ColourKey, Media, Product, Variant } from "./types";
  * Collection 001 — Ready-to-Wear.
  *
  * Imagery: the house's own product photography (public/media/products).
- * Prices are in US dollars (every order is charged in USD).
+ * Prices are not set yet. Add `price` (in US dollars) to each piece when
+ * pricing is decided — every order is charged in USD.
  * Copy, prices and material notes are drafts written from what is visible
  * in the photography — confirm them against production specs before launch.
  */
@@ -63,7 +64,6 @@ export const products: Product[] = [
     slug: "grand-aesc-tee",
     name: "Grand Æ Tee",
     line: "signature",
-    price: 650,
     rank: 1,
     releasedAt: "2026-10-01",
     tagline: "The monogram at its fullest scale.",
@@ -86,7 +86,6 @@ export const products: Product[] = [
     slug: "aesc-monogram-tee",
     name: "Æ Monogram Tee",
     line: "signature",
-    price: 495,
     rank: 2,
     releasedAt: "2026-10-01",
     tagline: "A single letter, held at the centre.",
@@ -112,7 +111,6 @@ export const products: Product[] = [
     slug: "aesc-arc-tee",
     name: "Æ Arc Tee",
     line: "signature",
-    price: 680,
     rank: 3,
     releasedAt: "2026-10-01",
     tagline: "A sweeping seam that ends in the monogram.",
@@ -135,7 +133,6 @@ export const products: Product[] = [
     slug: "aesc-dos-tee",
     name: "Æ Dos Tee",
     line: "signature",
-    price: 640,
     rank: 4,
     releasedAt: "2026-10-01",
     tagline: "The monogram, carried on the back.",
@@ -158,7 +155,6 @@ export const products: Product[] = [
     slug: "wordmark-tee",
     name: "Wræc Wordmark Tee",
     line: "maison",
-    price: 460,
     rank: 5,
     releasedAt: "2026-10-01",
     tagline: "The house name, raised in tonal relief.",
@@ -183,7 +179,6 @@ export const products: Product[] = [
     slug: "plaque-tee",
     name: "Wræc Plaque Tee",
     line: "maison",
-    price: 505,
     rank: 6,
     releasedAt: "2026-10-01",
     tagline: "A wordmark set within a raised tablet.",
@@ -205,7 +200,6 @@ export const products: Product[] = [
     slug: "meridian-tee",
     name: "Meridian Tee",
     line: "atelier",
-    price: 530,
     rank: 7,
     releasedAt: "2026-10-01",
     tagline: "A vertical line drawn from collar to hem.",
@@ -227,7 +221,6 @@ export const products: Product[] = [
     slug: "contour-wordmark-tee",
     name: "Contour Wordmark Tee",
     line: "atelier",
-    price: 595,
     rank: 8,
     releasedAt: "2026-10-01",
     tagline: "Curved panels that sculpt the silhouette.",
@@ -249,7 +242,6 @@ export const products: Product[] = [
     slug: "yoke-wordmark-tee",
     name: "Yoke Wordmark Tee",
     line: "atelier",
-    price: 595,
     rank: 9,
     releasedAt: "2026-10-01",
     tagline: "The wordmark, crowned by a curved yoke.",
@@ -271,7 +263,6 @@ export const products: Product[] = [
     slug: "aesc-contour-tee",
     name: "Æ Contour Tee",
     line: "atelier",
-    price: 570,
     rank: 10,
     releasedAt: "2026-10-01",
     tagline: "Sculpted panels with an emblem at the heart.",

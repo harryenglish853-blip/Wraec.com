@@ -114,10 +114,12 @@ export function BagDrawer() {
 
             {lines.length > 0 && (
               <div className="border-t border-ink/10 px-6 pt-6 pb-8 md:px-8">
-                <div className="flex items-baseline justify-between">
-                  <span className="eyebrow">Subtotal</span>
-                  <Price usd={cart.subtotal} code className="font-serif text-2xl" />
-                </div>
+                {cart.subtotal != null && (
+                  <div className="flex items-baseline justify-between">
+                    <span className="eyebrow">Subtotal</span>
+                    <Price usd={cart.subtotal} code className="font-serif text-2xl" />
+                  </div>
+                )}
                 <DeliveryNote className="mt-2 text-[0.8125rem] text-graphite" />
                 <CheckoutButton className="mt-6" />
                 <TLink href="/bag" className="eyebrow link-static mx-auto mt-5 block w-fit">

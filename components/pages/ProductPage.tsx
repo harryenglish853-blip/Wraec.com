@@ -36,13 +36,16 @@ export function ProductPage({ product }: { product: Product }) {
       sku: v.sku,
       color: colours[v.colour].name,
       image: v.images.map((i) => `${site.url}${i.src}`),
-      offers: {
-        "@type": "Offer",
-        priceCurrency: "USD",
-        price: product.price,
-        availability: v.available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-        url: `${site.url}/products/${product.slug}${v.colour === variant.colour ? "" : `?colour=${v.colour}`}`,
-      },
+      // An Offer needs a price: it is published once the piece is priced (always in USD).
+      ...(product.price != null && {
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "USD",
+          price: product.price,
+          availability: v.available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+          url: `${site.url}/products/${product.slug}${v.colour === variant.colour ? "" : `?colour=${v.colour}`}`,
+        },
+      }),
     })),
   };
 

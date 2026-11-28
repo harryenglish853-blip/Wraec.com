@@ -511,7 +511,13 @@ export function ProductView({ product, initialColour, collection, rail }: Props)
             <div className="min-w-0 flex-1">
               <p className="truncate font-serif text-lg leading-tight">{product.name}</p>
               <p className="text-[0.75rem] text-graphite">
-                {colours[colour].name} · {size ? `Size ${size}` : "Select size"} · <Price usd={product.price} />
+                {colours[colour].name} · {size ? `Size ${size}` : "Select size"}
+                {product.price != null ? (
+                  <>
+                    {" · "}
+                    <Price usd={product.price} />
+                  </>
+                ) : null}
               </p>
             </div>
             <Button onClick={addToBag} className="min-h-11 px-6">

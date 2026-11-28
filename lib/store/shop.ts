@@ -48,8 +48,11 @@ export function useCart() {
 
   const count = useMemo(() => lines.reduce((n, l) => n + l.qty, 0), [lines]);
 
-  /** Subtotal in US dollars. */
-  const subtotal = useMemo(() => resolved.reduce((sum, l) => sum + l.product.price * l.qty, 0), [resolved]);
+  /** Subtotal in US dollars, or null while any piece in the bag is not yet priced. */
+  const subtotal = useMemo(
+    () => (resolved.some((l) => l.product.price == null) ? null : resolved.reduce((sum, l) => sum + (l.product.price ?? 0) * l.qty, 0)),
+    [resolved],
+  );
 
   return {
     lines: resolved,

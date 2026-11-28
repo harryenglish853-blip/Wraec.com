@@ -79,8 +79,8 @@ export function CollectionBrowser({ products, preferredColour, editorial, initia
       (p) => (!colour || p.variants.some((v) => v.colour === colour)) && (!line || p.line === line),
     );
     const sorted = [...list];
-    if (sort === "price-asc") sorted.sort((a, b) => a.price - b.price);
-    else if (sort === "price-desc") sorted.sort((a, b) => b.price - a.price);
+    if (sort === "price-asc") sorted.sort((a, b) => (a.price ?? 0) - (b.price ?? 0));
+    else if (sort === "price-desc") sorted.sort((a, b) => (b.price ?? 0) - (a.price ?? 0));
     else if (sort === "newest") sorted.sort((a, b) => b.releasedAt.localeCompare(a.releasedAt) || a.rank - b.rank);
     else sorted.sort((a, b) => a.rank - b.rank);
     return sorted;
@@ -153,7 +153,7 @@ export function CollectionBrowser({ products, preferredColour, editorial, initia
               onChange={(e) => setSort(e.target.value as Sort)}
               className="label-sm appearance-none border-b border-ink/25 bg-transparent py-1.5 pr-6 focus:border-ink focus:outline-none"
             >
-              {sorts.map((s) => (
+              {sorts.filter((s) => !s.value.startsWith("price") || products.every((p) => p.price != null)).map((s) => (
                 <option key={s.value} value={s.value}>
                   {s.label}
                 </option>

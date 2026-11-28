@@ -54,6 +54,16 @@ export async function POST(request: Request) {
   const order = parse(await request.json().catch(() => null));
   if ("error" in order) return NextResponse.json(order, { status: 400 });
 
+  if (order.lines.some((l) => getProduct(l.slug)!.price == null)) {
+    return NextResponse.json(
+      {
+        error: "price_not_set",
+        message: "Pricing for Collection 001 is being finalised. A client advisor can reserve these pieces for you now.",
+      },
+      { status: 409 },
+    );
+  }
+
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) {
     return NextResponse.json(
@@ -102,7 +112,7 @@ export async function POST(request: Request) {
     const p = `line_items[${i}]`;
     form.set(`${p}[quantity]`, String(line.qty));
     form.set(`${p}[price_data][currency]`, currency);
-    form.set(`${p}[price_data][unit_amount]`, String(toCents(product.price)));
+    form.set(`${p}[price_data][unit_amount]`, String(toCents(product.price!)));
     form.set(`${p}[price_data][product_data][name]`, `${product.name} — ${colours[line.colour].name}, ${line.size}`);
     form.set(`${p}[price_data][product_data][images][0]`, `${origin}${variant.images[0].src}`);
     form.set(`${p}[price_data][product_data][metadata][sku]`, variant.sku);

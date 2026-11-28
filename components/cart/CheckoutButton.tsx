@@ -38,7 +38,7 @@ export function CheckoutButton({ className }: { className?: string }) {
         window.location.assign(data.url);
         return;
       }
-      if (data.error === "checkout_not_configured") {
+      if (data.error === "checkout_not_configured" || data.error === "price_not_set") {
         setState({ status: "unavailable", message: data.message ?? "Online checkout is not yet available." });
         return;
       }
