@@ -1,5 +1,5 @@
 {
-  // Cloudflare Worker that serves wreac.co (built by `npm run deploy`).
+  // Cloudflare Worker that serves wraec.co (built by `npm run deploy`).
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wraec",
   "main": ".open-next/worker.js",

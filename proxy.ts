@@ -10,7 +10,7 @@ const collectionSlugs = new Set(collections.filter((c) => c.published).map((c) =
 /**
  * 1. Unknown product or collection URLs answer with a real 404 before
  *    rendering starts.
- * 2. www.wreac.co answers with a permanent redirect to wreac.co.
+ * 2. www.wraec.co answers with a permanent redirect to wraec.co.
  * 3. On a first visit, remember the visitor's country from the edge's geo
  *    header (Cloudflare sets cf-ipcountry; Vercel sets x-vercel-ip-country) so
  *    delivery opens in the right market. The visitor can change it under "Ship to".

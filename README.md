@@ -18,7 +18,7 @@ npm run preview:cloudflare   # build for Cloudflare and serve it locally in the 
 npm run deploy               # build and deploy from your machine (after `npx wrangler login`)
 ```
 
-## Deploying to wreac.co (Cloudflare)
+## Deploying to wraec.co (Cloudflare)
 
 The site needs a server runtime (API routes for checkout, newsletter and contact; `proxy.ts`; image resizing).
 Cloudflare Workers runs all of it. The free Workers plan covers a launch (the worker is about 1.6 MB compressed,
@@ -36,13 +36,13 @@ traffic passes 100,000 requests a day.
    Every push to `main` then builds and deploys. The first deploy answers at `wraec.<your-subdomain>.workers.dev`.
 3. **Variables** (*the worker → Settings → Variables and Secrets*) — when ready, add `STRIPE_SECRET_KEY` (as a
    secret), `STRIPE_AUTOMATIC_TAX`, `NEWSLETTER_WEBHOOK_URL`, `CONTACT_WEBHOOK_URL` (see `.env.example`), then
-   redeploy. `NEXT_PUBLIC_SITE_URL` already defaults to `https://wreac.co`. For local previews, put values in `.dev.vars`.
-4. **Domain** — *Add a domain* in the Cloudflare dashboard, enter `wreac.co`, keep the free plan, and replace the
+   redeploy. `NEXT_PUBLIC_SITE_URL` already defaults to `https://wraec.co`. For local previews, put values in `.dev.vars`.
+4. **Domain** — *Add a domain* in the Cloudflare dashboard, enter `wraec.co`, keep the free plan, and replace the
    nameservers at your domain registrar with the two Cloudflare shows (the change can take a few hours). Then
-   *the worker → Settings → Domains & Routes → Add → Custom domain*: add `wreac.co` and `www.wreac.co`. Cloudflare
-   issues the HTTPS certificates, and `proxy.ts` redirects `www` to `wreac.co`. Keep any email (MX) records your
+   *the worker → Settings → Domains & Routes → Add → Custom domain*: add `wraec.co` and `www.wraec.co`. Cloudflare
+   issues the HTTPS certificates, and `proxy.ts` redirects `www` to `wraec.co`. Keep any email (MX) records your
    registrar had when you move the nameservers.
-5. **Check** — open https://wreac.co, then run a Stripe test-mode checkout before switching Stripe to live keys.
+5. **Check** — open https://wraec.co, then run a Stripe test-mode checkout before switching Stripe to live keys.
 
 Security headers (HSTS, nosniff, frame and referrer policies) are set in `next.config.ts`. Next.js Cache Components
 is left off because its render scheduling hangs in the Workers runtime; every page is prerendered at build time and
@@ -135,6 +135,6 @@ Nothing on the site pretends to be connected. Each integration point is isolated
 
 Product copy, materials, prices, the size chart, shipping timings and the legal pages are well-formed **drafts**.
 Confirm them against production specifications and have the Privacy Policy and Terms reviewed for each market.
-The site lives at **wreac.co** and client services write to **noirechelon.tech@icloud.com** — both set in `lib/site.ts`
+The site lives at **wraec.co** and client services write to **noirechelon.tech@icloud.com** — both set in `lib/site.ts`
 (the domain can also be overridden with `NEXT_PUBLIC_SITE_URL`). Connect the domain as described in
-*Deploying to wreac.co* above.
+*Deploying to wraec.co* above.

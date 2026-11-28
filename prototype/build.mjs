@@ -27,7 +27,7 @@ await build({
   },
   define: {
     "process.env.NODE_ENV": '"production"',
-    "process.env.NEXT_PUBLIC_SITE_URL": '"https://wreac.co"',
+    "process.env.NEXT_PUBLIC_SITE_URL": '"https://wraec.co"',
   },
   legalComments: "none",
   logLevel: "warning",

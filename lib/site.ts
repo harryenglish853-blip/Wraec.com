@@ -10,7 +10,7 @@ export const site = {
   tagline: "Maison · Collection 001",
   description:
     "Wræc is a house of quiet luxury. Collection 001: heavyweight cotton, sculpted in tonal relief and marked with the Æ monogram.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://wreac.co",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://wraec.co",
   season: "Autumn–Winter 2026",
   /** Client services inbox: shown on Contact, the footer, legal pages and order confirmations. */
   email: "noirechelon.tech@icloud.com",
