@@ -13,7 +13,7 @@ export function Footer() {
           <p className="mt-6 max-w-xs text-[0.875rem] leading-relaxed text-ivory/60">
             A house of quiet luxury. Garments that speak in relief rather than volume.
           </p>
-          <a href={`mailto:${site.email}`} className="eyebrow link-static mt-8 inline-block text-ivory/80">
+          <a href={`mailto:${site.email}`} className="eyebrow link-static mt-8 inline-block max-w-full break-all text-ivory/80">
             {site.email}
           </a>
         </div>

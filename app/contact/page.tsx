@@ -27,7 +27,7 @@ export default function ContactPage() {
             <dl className="mt-14 space-y-8 border-t border-ink/10 pt-8">
               <div>
                 <dt className="label-sm text-stone">Write to us</dt>
-                <dd className="mt-2 font-serif text-2xl">
+                <dd className="mt-2 font-serif text-2xl break-all sm:break-normal">
                   <a href={`mailto:${site.email}`} className="link-draw">
                     {site.email}
                   </a>

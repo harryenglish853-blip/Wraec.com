@@ -98,4 +98,6 @@ Nothing on the site pretends to be connected. Each integration point is isolated
 
 Product copy, materials, prices, the size chart, shipping timings and the legal pages are well-formed **drafts**.
 Confirm them against production specifications and have the Privacy Policy and Terms reviewed for each market.
-Check that `client.services@wraec.com` (in `lib/site.ts`) is a live inbox.
+The site lives at **wreac.co** and client services write to **noirechelon.tech@icloud.com** — both set in `lib/site.ts`
+(the domain can also be overridden with `NEXT_PUBLIC_SITE_URL`). In Vercel, add `wreac.co` under Project → Domains and
+point its DNS records as Vercel instructs.
