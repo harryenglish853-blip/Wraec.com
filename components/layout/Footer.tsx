@@ -33,7 +33,7 @@ export function Footer() {
         ))}
         <div className="md:col-span-2">
           <h2 className="eyebrow text-champagne">Region</h2>
-          <CurrencySelect className="mt-6 text-ivory" label="Ship to" />
+          <CurrencySelect className="mt-6 text-ivory" label="Ship to" stacked />
         </div>
       </div>
 

@@ -224,7 +224,7 @@ export function Hero() {
 
       <motion.div
         aria-hidden
-        className="absolute bottom-0 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 pb-6 md:flex"
+        className="absolute bottom-0 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 pb-6 lg:flex"
         initial={{ opacity: 0 }}
         animate={ready ? { opacity: 1 } : {}}
         transition={{ duration: 1.2, delay: delay + 1.8 }}

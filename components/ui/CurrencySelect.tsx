@@ -7,12 +7,12 @@ import type { CurrencyCode } from "@/lib/currency";
 import { useCurrency } from "@/lib/store/shop";
 import { cn } from "@/lib/utils";
 
-export function CurrencySelect({ className, label = "Currency" }: { className?: string; label?: string }) {
+export function CurrencySelect({ className, label = "Currency", stacked }: { className?: string; label?: string; stacked?: boolean }) {
   const { currency, setCurrency } = useCurrency();
   const id = useId();
   return (
-    <div className={cn("relative inline-flex items-center gap-3", className)}>
-      <label htmlFor={id} className="eyebrow opacity-60">
+    <div className={cn("relative", stacked ? "flex flex-col items-start gap-2" : "inline-flex items-center gap-3", className)}>
+      <label htmlFor={id} className="eyebrow whitespace-nowrap opacity-60">
         {label}
       </label>
       <div className="relative">

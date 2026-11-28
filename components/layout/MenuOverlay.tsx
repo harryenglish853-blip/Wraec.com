@@ -78,7 +78,7 @@ export function MenuOverlay() {
                 <ul className="grid grid-cols-2 gap-x-10 gap-y-3 md:flex md:gap-8">
                   {secondary.map((s) => (
                     <li key={s.href}>
-                      <TLink href={s.href} className="eyebrow link-draw text-ivory/70 hover:text-ivory">
+                      <TLink href={s.href} className="eyebrow link-draw whitespace-nowrap text-ivory/70 hover:text-ivory">
                         {s.label}
                       </TLink>
                     </li>
