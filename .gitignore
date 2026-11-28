@@ -43,3 +43,8 @@ next-env.d.ts
 
 # hosted prototype build
 /prototype/dist
+
+# cloudflare
+/.open-next
+/.wrangler
+.dev.vars*

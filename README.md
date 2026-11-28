@@ -11,27 +11,44 @@ npm run build && npm start
 npm run lint
 ```
 
-Deploy on Vercel with zero configuration. Add the environment variables below when the integrations are ready.
+Production runs on **Cloudflare Workers** through the OpenNext adapter (`wrangler.jsonc`, `open-next.config.ts`).
 
-## Deploying to wreac.co (Vercel)
+```bash
+npm run preview:cloudflare   # build for Cloudflare and serve it locally in the Workers runtime (http://localhost:8787)
+npm run deploy               # build and deploy from your machine (after `npx wrangler login`)
+```
 
-The site needs a Node.js host (API routes for checkout, newsletter and contact; `proxy.ts`; image
-optimisation). It is built for **Vercel**:
+## Deploying to wreac.co (Cloudflare)
 
-1. **Account & plan** — sign up at vercel.com with your GitHub account. A store selling products needs the **Pro**
-   plan (Hobby is for non-commercial use).
-2. **Import** — *Add New → Project → Import* `Wraec.com` from GitHub. Vercel detects Next.js; keep the defaults
-   (build `next build`, Node 20.9 or newer). Production deploys from `main`; every other branch and pull request gets
-   its own preview URL.
-3. **Environment variables** (*Settings → Environment Variables*) — `NEXT_PUBLIC_SITE_URL=https://wreac.co`, and when
-   ready `STRIPE_SECRET_KEY`, `STRIPE_AUTOMATIC_TAX`, `NEWSLETTER_WEBHOOK_URL`, `CONTACT_WEBHOOK_URL`
-   (see `.env.example`). Redeploy after changing them.
-4. **Domain** (*Settings → Domains*) — add `wreac.co` and `www.wreac.co` (redirect `www` to the apex). At your domain
-   registrar, create the DNS records Vercel displays — typically an `A` record for `@` and a `CNAME` for `www`.
-   HTTPS certificates are issued automatically once DNS resolves.
+The site needs a server runtime (API routes for checkout, newsletter and contact; `proxy.ts`; image resizing).
+Cloudflare Workers runs all of it. The free Workers plan covers a launch (the worker is about 1.6 MB compressed,
+under the 3 MB free limit). Move to Workers Paid (US$5 a month) if the dashboard reports CPU-limit errors or
+traffic passes 100,000 requests a day.
+
+1. **Account** — create a free account at dash.cloudflare.com.
+2. **Import** — *Workers & Pages → Create → Import a repository*, connect GitHub and choose `Wraec.com`. Settings:
+   - Project name: `wraec` (must match `name` in `wrangler.jsonc`)
+   - Production branch: `main`
+   - Build command: `npx opennextjs-cloudflare build`
+   - Deploy command: `npx opennextjs-cloudflare deploy`
+   - Non-production branch deploy command: `npx opennextjs-cloudflare upload` (each branch gets a preview URL)
+
+   Every push to `main` then builds and deploys. The first deploy answers at `wraec.<your-subdomain>.workers.dev`.
+3. **Variables** (*the worker → Settings → Variables and Secrets*) — when ready, add `STRIPE_SECRET_KEY` (as a
+   secret), `STRIPE_AUTOMATIC_TAX`, `NEWSLETTER_WEBHOOK_URL`, `CONTACT_WEBHOOK_URL` (see `.env.example`), then
+   redeploy. `NEXT_PUBLIC_SITE_URL` already defaults to `https://wreac.co`. For local previews, put values in `.dev.vars`.
+4. **Domain** — *Add a domain* in the Cloudflare dashboard, enter `wreac.co`, keep the free plan, and replace the
+   nameservers at your domain registrar with the two Cloudflare shows (the change can take a few hours). Then
+   *the worker → Settings → Domains & Routes → Add → Custom domain*: add `wreac.co` and `www.wreac.co`. Cloudflare
+   issues the HTTPS certificates, and `proxy.ts` redirects `www` to `wreac.co`. Keep any email (MX) records your
+   registrar had when you move the nameservers.
 5. **Check** — open https://wreac.co, then run a Stripe test-mode checkout before switching Stripe to live keys.
 
-Security headers (HSTS, nosniff, frame and referrer policies) are set in `next.config.ts`.
+Security headers (HSTS, nosniff, frame and referrer policies) are set in `next.config.ts`. Next.js Cache Components
+is left off because its render scheduling hangs in the Workers runtime; every page is prerendered at build time and
+served from the Workers static-assets cache. Images are resized by Cloudflare Images through the `IMAGES` binding
+(the free allowance of 5,000 unique transformations a month is well above what the catalogue uses). The site still runs on any Node.js host (`npm run build && npm start`)
+or on Vercel without changes.
 
 ## Hosted prototype
 
@@ -59,7 +76,7 @@ reviewing the experience on any device; production is the Next.js app.
 
 All product data lives in `lib/catalog/`:
 
-- `products.ts` — every piece: name, line, EUR base price, sizes, colour variants with images, copy, materials, care.
+- `products.ts` — every piece: name, line, USD price (unset until pricing is decided), sizes, colour variants with images, copy, materials, care.
 - `collections.ts` — curated collections (a filter over products) with their own hero, tone and copy. Set `status: "forthcoming"` for an atelier preview with a register-interest form.
 - `divisions.ts` — ready-to-wear, leather goods, accessories, watches, fine jewellery, fragrance, home. New divisions launch by adding products and publishing a collection — no layout changes.
 - `colours.ts` — colour names (Noir, Loden, Ecru), lines (Signature Æ, Maison, Atelier) and the size chart.
@@ -76,8 +93,8 @@ Russia and Belarus are excluded (EU restrictions on luxury-goods exports), as ar
 **Every order is charged in US dollars (USD)**, whatever the destination. **Prices are not set yet:** add
 `price` (in USD) to each piece in `lib/catalog/products.ts` when pricing is decided. Until a piece has a price, no
 price is shown anywhere for it, it is left out of price sorting and structured data, and checkout offers to reserve
-it with a client advisor instead of taking payment. First visits preselect the visitor's delivery country: on Vercel, `proxy.ts` stores
-the edge geo country in a cookie; elsewhere the browser language is used.
+it with a client advisor instead of taking payment. First visits preselect the visitor's delivery country: on Cloudflare (or Vercel), `proxy.ts`
+stores the edge geo country in a cookie; elsewhere the browser language is used.
 
 ### The Rack — garment cutouts
 
@@ -119,5 +136,5 @@ Nothing on the site pretends to be connected. Each integration point is isolated
 Product copy, materials, prices, the size chart, shipping timings and the legal pages are well-formed **drafts**.
 Confirm them against production specifications and have the Privacy Policy and Terms reviewed for each market.
 The site lives at **wreac.co** and client services write to **noirechelon.tech@icloud.com** — both set in `lib/site.ts`
-(the domain can also be overridden with `NEXT_PUBLIC_SITE_URL`). In Vercel, add `wreac.co` under Project → Domains and
-point its DNS records as Vercel instructs.
+(the domain can also be overridden with `NEXT_PUBLIC_SITE_URL`). Connect the domain as described in
+*Deploying to wreac.co* above.

@@ -14,8 +14,8 @@ const nextConfig: NextConfig = {
   headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components stays off: its render scheduling hangs on the Cloudflare
+  // Workers runtime the site is hosted on. Every page is prerendered statically.
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 90],

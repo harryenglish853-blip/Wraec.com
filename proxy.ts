@@ -8,14 +8,20 @@ const productSlugs = new Set(products.map((p) => p.slug));
 const collectionSlugs = new Set(collections.filter((c) => c.published).map((c) => c.slug));
 
 /**
- * 1. Unknown product or collection URLs would otherwise be served from the
- *    prerendered shell with a 200 status (a "soft 404"). Answer them with a
- *    real 404 before rendering starts.
- * 2. On a first visit, remember the visitor's country from the edge's geo
- *    header (Vercel sets x-vercel-ip-country) so prices and delivery open in
- *    the right market. The visitor can always change it under "Ship to".
+ * 1. Unknown product or collection URLs answer with a real 404 before
+ *    rendering starts.
+ * 2. www.wreac.co answers with a permanent redirect to wreac.co.
+ * 3. On a first visit, remember the visitor's country from the edge's geo
+ *    header (Cloudflare sets cf-ipcountry; Vercel sets x-vercel-ip-country) so
+ *    delivery opens in the right market. The visitor can change it under "Ship to".
  */
 export function proxy(request: NextRequest) {
+  const host = request.headers.get("host") ?? "";
+  if (host.startsWith("www.")) {
+    const { pathname, search } = request.nextUrl;
+    return NextResponse.redirect(new URL(pathname + search, `https://${host.slice(4)}`), 308);
+  }
+
   const [, section, slug] = request.nextUrl.pathname.split("/");
   let response = NextResponse.next();
   if (section === "products" || section === "collections") {
@@ -24,7 +30,7 @@ export function proxy(request: NextRequest) {
   }
 
   if (!request.cookies.has(COUNTRY_COOKIE)) {
-    const geo = request.headers.get("x-vercel-ip-country");
+    const geo = request.headers.get("cf-ipcountry") ?? request.headers.get("x-vercel-ip-country");
     if (isShippable(geo)) {
       response.cookies.set(COUNTRY_COOKIE, geo.toUpperCase(), { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
     }

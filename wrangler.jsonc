@@ -1,0 +1,26 @@
+{
+  // Cloudflare Worker that serves wreac.co (built by `npm run deploy`).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wraec",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Self-reference used by the adapter; must match "name" above.
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "wraec"
+    }
+  ],
+  // Cloudflare Images: optimises next/image (free monthly allowance). Without it, originals are served.
+  "images": {
+    "binding": "IMAGES"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
