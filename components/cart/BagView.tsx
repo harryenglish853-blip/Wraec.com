@@ -2,17 +2,16 @@
 
 import { LinkButton } from "@/components/ui/Button";
 import { CountrySelect } from "@/components/ui/CountrySelect";
-import { Money } from "@/components/ui/Price";
+import { Price } from "@/components/ui/Price";
 import { TLink } from "@/components/ui/TLink";
 import { useHydrated } from "@/lib/store/persistent";
 import { deliveryText, dutiesText } from "@/lib/markets";
-import { useCart, useCurrency, useShipTo } from "@/lib/store/shop";
+import { useCart, useShipTo } from "@/lib/store/shop";
 import { BagLine } from "./BagLine";
 import { CheckoutButton } from "./CheckoutButton";
 
 export function BagView() {
   const cart = useCart();
-  const { currency } = useCurrency();
   const { country } = useShipTo();
   const hydrated = useHydrated();
 
@@ -33,7 +32,7 @@ export function BagView() {
     );
   }
 
-  const subtotal = cart.subtotal(currency);
+  const subtotal = cart.subtotal;
 
   return (
     <div className="grid gap-16 lg:grid-cols-12 lg:gap-x-8">
@@ -51,7 +50,7 @@ export function BagView() {
             <div className="flex justify-between">
               <dt className="text-graphite">Subtotal ({cart.count} {cart.count === 1 ? "piece" : "pieces"})</dt>
               <dd>
-                <Money amount={subtotal} />
+                <Price usd={subtotal} />
               </dd>
             </div>
             <div className="flex justify-between gap-6">
@@ -69,12 +68,13 @@ export function BagView() {
             <div className="flex items-baseline justify-between border-t border-ink/15 pt-5">
               <dt className="eyebrow">Total</dt>
               <dd className="font-serif text-3xl">
-                <Money amount={subtotal} />
+                <Price usd={subtotal} code />
               </dd>
             </div>
           </dl>
           <CheckoutButton className="mt-8" />
           <CountrySelect className="mt-8 max-w-full text-ink" label="Delivering to" />
+          <p className="mt-4 text-[0.75rem] leading-relaxed text-graphite">All prices are in US dollars and charged in USD.</p>
           <p className="mt-4 text-[0.75rem] leading-relaxed text-graphite">{dutiesText(country)}</p>
           <p className="mt-3 text-[0.75rem] leading-relaxed text-graphite">
             Complimentary returns within 30 days.{" "}

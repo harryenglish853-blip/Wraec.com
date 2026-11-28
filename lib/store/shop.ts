@@ -1,10 +1,8 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
+import { useMemo } from "react";
 import { allSizes, getProduct, getVariant, hasColour } from "@/lib/catalog";
 import type { ColourKey, Product, Size } from "@/lib/catalog";
-import { priceIn } from "@/lib/currency";
-import type { CurrencyCode } from "@/lib/currency";
 import { DEFAULT_COUNTRY, detectCountry, getShipCountry, isShippable } from "@/lib/markets";
 import { createStore, useStore } from "./persistent";
 
@@ -50,10 +48,8 @@ export function useCart() {
 
   const count = useMemo(() => lines.reduce((n, l) => n + l.qty, 0), [lines]);
 
-  const subtotal = useCallback(
-    (currency: CurrencyCode) => resolved.reduce((sum, l) => sum + priceIn(l.product.priceEUR, currency) * l.qty, 0),
-    [resolved],
-  );
+  /** Subtotal in US dollars. */
+  const subtotal = useMemo(() => resolved.reduce((sum, l) => sum + l.product.price * l.qty, 0), [resolved]);
 
   return {
     lines: resolved,
@@ -110,22 +106,18 @@ export function useWishlist() {
   };
 }
 
-/* ------------------------------------------------------ Ship to / currency */
+/* -------------------------------------------------------------- Ship to */
 
 const COUNTRY_KEY = "wraec.country.v1";
 const countryStore = createStore<string>(DEFAULT_COUNTRY, COUNTRY_KEY, (raw) =>
   isShippable(raw) ? raw.toUpperCase() : DEFAULT_COUNTRY,
 );
 
-/** The delivery destination. It sets the currency, prices, delivery estimate and checkout country. */
+/** The delivery destination. It sets the delivery estimate, duty treatment and checkout country (prices are always USD). */
 export function useShipTo() {
   const code = useStore(countryStore);
   const country = getShipCountry(code) ?? getShipCountry(DEFAULT_COUNTRY)!;
   return { country, setCountry: (c: string) => isShippable(c) && countryStore.set(c.toUpperCase()) };
-}
-
-export function useCurrency() {
-  return { currency: useShipTo().country.currency };
 }
 
 /** First visit: guess the destination from the edge geo cookie or the browser's languages. */

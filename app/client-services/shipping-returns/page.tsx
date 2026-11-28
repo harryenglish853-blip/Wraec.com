@@ -28,7 +28,7 @@ export default function ShippingReturnsPage() {
                 The house delivers to <strong>the United States, Canada, Europe and Asia</strong>. Delivery is complimentary on every order. Orders are prepared within one to two business days and dispatched by express courier with full tracking; a signature is required on delivery.
               </p>
               <p>
-                Choose your destination under “Ship to” — prices, currency and delivery times follow it, and checkout delivers only to that country. If your country is not listed, a <TLink href="/contact">client advisor</TLink> will gladly help.
+                Choose your destination under “Ship to” — delivery times and duties follow it, and checkout delivers only to that country. Every order is priced and charged in US dollars. If your country is not listed, a <TLink href="/contact">client advisor</TLink> will gladly help.
               </p>
               <Destinations />
             </>

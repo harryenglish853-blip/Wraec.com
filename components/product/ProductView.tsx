@@ -323,7 +323,7 @@ export function ProductView({ product, initialColour, collection, rail }: Props)
                 {lines[product.line].name} · Collection 001
               </p>
               <h1 className="display mt-4 text-[clamp(2.75rem,4.2vw,4.25rem)] leading-[0.98]">{product.name}</h1>
-              <Price eur={product.priceEUR} className="mt-4 block text-lg tracking-wide" />
+              <Price usd={product.price} code className="mt-4 block text-lg tracking-wide" />
               <p className={cn("mt-5 font-serif text-xl leading-snug italic", light ? "text-ivory/75" : "text-ink/70")}>
                 {product.tagline}
               </p>
@@ -511,7 +511,7 @@ export function ProductView({ product, initialColour, collection, rail }: Props)
             <div className="min-w-0 flex-1">
               <p className="truncate font-serif text-lg leading-tight">{product.name}</p>
               <p className="text-[0.75rem] text-graphite">
-                {colours[colour].name} · {size ? `Size ${size}` : "Select size"} · <Price eur={product.priceEUR} />
+                {colours[colour].name} · {size ? `Size ${size}` : "Select size"} · <Price usd={product.price} />
               </p>
             </div>
             <Button onClick={addToBag} className="min-h-11 px-6">

@@ -36,7 +36,7 @@ function Panel({ index }: { index: number }) {
             {product.variants.map((x) => colours[x.colour].name).join(" · ")}
           </p>
         </div>
-        <Price eur={product.priceEUR} className="pt-1 text-[0.8125rem] text-ivory/80" />
+        <Price usd={product.price} className="pt-1 text-[0.8125rem] text-ivory/80" />
       </div>
     </TLink>
   );

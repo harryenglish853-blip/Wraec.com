@@ -35,7 +35,7 @@ export function Footer() {
           <h2 className="eyebrow text-champagne">Region</h2>
           <CountrySelect className="mt-6 max-w-full text-ivory" label="Ship to" stacked />
           <p className="mt-4 max-w-[14rem] text-[0.75rem] leading-relaxed text-ivory/45">
-            Delivering to North America, Europe and Asia.
+            Delivering to North America, Europe and Asia. All prices in US dollars.
           </p>
         </div>
       </div>

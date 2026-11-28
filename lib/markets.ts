@@ -1,11 +1,9 @@
-import type { CurrencyCode } from "./currency";
-
 /**
  * Where the house delivers: the United States, Canada, Europe and Asia.
  *
- * Each destination prices in its own currency and has its own delivery
- * estimate. This one list drives the "Ship to" selector, prices, the
- * Shipping & Returns page and the countries Stripe Checkout accepts.
+ * Every destination is priced and charged in US dollars. Each has its own
+ * delivery estimate and duty treatment. This one list drives the "Ship to"
+ * selector, the Shipping & Returns page and the country Stripe Checkout accepts.
  *
  * Not served: Russia and Belarus (EU restrictions on exporting luxury goods),
  * and destinations under comprehensive sanctions. Add a country here to open
@@ -21,7 +19,6 @@ export type ShipCountry = {
   code: string;
   name: string;
   region: RegionKey;
-  currency: CurrencyCode;
   /** Business days, after dispatch. */
   delivery: [number, number];
   /** Inside the EU customs union: prices include VAT and no duties apply. */
@@ -34,19 +31,13 @@ export const regions: Record<RegionKey, { name: string; summary: string }> = {
   asia: { name: "Asia", summary: "East, South-East and South Asia, and the Gulf" },
 };
 
-const eu = (code: string, name: string): ShipCountry => ({ code, name, region: "europe", currency: "EUR", delivery: [2, 4], eu: true });
-const asia = (code: string, name: string, currency: CurrencyCode, delivery: [number, number] = [4, 7]): ShipCountry => ({
-  code,
-  name,
-  region: "asia",
-  currency,
-  delivery,
-});
+const eu = (code: string, name: string): ShipCountry => ({ code, name, region: "europe", delivery: [2, 4], eu: true });
+const asia = (code: string, name: string, delivery: [number, number] = [4, 7]): ShipCountry => ({ code, name, region: "asia", delivery });
 
 export const countries: ShipCountry[] = [
   // North America
-  { code: "US", name: "United States", region: "north-america", currency: "USD", delivery: [3, 5] },
-  { code: "CA", name: "Canada", region: "north-america", currency: "CAD", delivery: [3, 5] },
+  { code: "US", name: "United States", region: "north-america", delivery: [3, 5] },
+  { code: "CA", name: "Canada", region: "north-america", delivery: [3, 5] },
 
   // Europe — European Union (and Monaco, within the EU customs territory)
   eu("AT", "Austria"),
@@ -78,33 +69,33 @@ export const countries: ShipCountry[] = [
   eu("ES", "Spain"),
   eu("SE", "Sweden"),
   // Europe — outside the EU
-  { code: "GB", name: "United Kingdom", region: "europe", currency: "GBP", delivery: [3, 5] },
-  { code: "CH", name: "Switzerland", region: "europe", currency: "CHF", delivery: [3, 5] },
-  { code: "LI", name: "Liechtenstein", region: "europe", currency: "CHF", delivery: [3, 5] },
-  { code: "NO", name: "Norway", region: "europe", currency: "EUR", delivery: [3, 5] },
-  { code: "IS", name: "Iceland", region: "europe", currency: "EUR", delivery: [4, 6] },
+  { code: "GB", name: "United Kingdom", region: "europe", delivery: [3, 5] },
+  { code: "CH", name: "Switzerland", region: "europe", delivery: [3, 5] },
+  { code: "LI", name: "Liechtenstein", region: "europe", delivery: [3, 5] },
+  { code: "NO", name: "Norway", region: "europe", delivery: [3, 5] },
+  { code: "IS", name: "Iceland", region: "europe", delivery: [4, 6] },
 
   // Asia
-  asia("JP", "Japan", "JPY", [3, 5]),
-  asia("KR", "South Korea", "KRW", [3, 5]),
-  asia("CN", "China (Mainland)", "CNY", [4, 7]),
-  asia("HK", "Hong Kong SAR", "HKD", [3, 5]),
-  asia("MO", "Macao SAR", "HKD", [3, 6]),
-  asia("TW", "Taiwan", "USD", [3, 6]),
-  asia("SG", "Singapore", "SGD", [3, 5]),
-  asia("MY", "Malaysia", "USD"),
-  asia("TH", "Thailand", "USD"),
-  asia("ID", "Indonesia", "USD"),
-  asia("PH", "Philippines", "USD"),
-  asia("VN", "Vietnam", "USD"),
-  asia("IN", "India", "USD"),
-  asia("AE", "United Arab Emirates", "AED", [3, 5]),
-  asia("SA", "Saudi Arabia", "USD", [4, 6]),
-  asia("QA", "Qatar", "USD", [4, 6]),
-  asia("KW", "Kuwait", "USD", [4, 6]),
-  asia("BH", "Bahrain", "USD", [4, 6]),
-  asia("OM", "Oman", "USD", [4, 6]),
-  asia("IL", "Israel", "USD", [4, 6]),
+  asia("JP", "Japan", [3, 5]),
+  asia("KR", "South Korea", [3, 5]),
+  asia("CN", "China (Mainland)", [4, 7]),
+  asia("HK", "Hong Kong SAR", [3, 5]),
+  asia("MO", "Macao SAR", [3, 6]),
+  asia("TW", "Taiwan", [3, 6]),
+  asia("SG", "Singapore", [3, 5]),
+  asia("MY", "Malaysia"),
+  asia("TH", "Thailand"),
+  asia("ID", "Indonesia"),
+  asia("PH", "Philippines"),
+  asia("VN", "Vietnam"),
+  asia("IN", "India"),
+  asia("AE", "United Arab Emirates", [3, 5]),
+  asia("SA", "Saudi Arabia", [4, 6]),
+  asia("QA", "Qatar", [4, 6]),
+  asia("KW", "Kuwait", [4, 6]),
+  asia("BH", "Bahrain", [4, 6]),
+  asia("OM", "Oman", [4, 6]),
+  asia("IL", "Israel", [4, 6]),
 ];
 
 export const DEFAULT_COUNTRY = "FR";

@@ -79,8 +79,8 @@ export function CollectionBrowser({ products, preferredColour, editorial, initia
       (p) => (!colour || p.variants.some((v) => v.colour === colour)) && (!line || p.line === line),
     );
     const sorted = [...list];
-    if (sort === "price-asc") sorted.sort((a, b) => a.priceEUR - b.priceEUR);
-    else if (sort === "price-desc") sorted.sort((a, b) => b.priceEUR - a.priceEUR);
+    if (sort === "price-asc") sorted.sort((a, b) => a.price - b.price);
+    else if (sort === "price-desc") sorted.sort((a, b) => b.price - a.price);
     else if (sort === "newest") sorted.sort((a, b) => b.releasedAt.localeCompare(a.releasedAt) || a.rank - b.rank);
     else sorted.sort((a, b) => a.rank - b.rank);
     return sorted;

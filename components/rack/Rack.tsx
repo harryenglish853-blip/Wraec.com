@@ -215,7 +215,7 @@ export function Rack({
                     )}
                   >
                     <span className="font-serif text-lg leading-tight md:text-xl">{item.product.name}</span>
-                    <Price eur={item.product.priceEUR} className="shrink-0 text-[0.75rem] tracking-wide" />
+                    <Price usd={item.product.price} className="shrink-0 text-[0.75rem] tracking-wide" />
                   </span>
                   <span className={cn("label-sm mt-1 block px-[8%]", muted)}>{colours[item.colour].name}</span>
                 </TLink>

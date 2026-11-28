@@ -87,7 +87,7 @@ export function ProductCard({
             {product.variants.length > 1 ? ` · ${product.variants.length} colours` : ""}
           </p>
         </div>
-        <Price eur={product.priceEUR} className="shrink-0 pt-1 text-[0.8125rem] tracking-wide" />
+        <Price usd={product.price} className="shrink-0 pt-1 text-[0.8125rem] tracking-wide" />
       </div>
       {product.variants.length > 1 && !compact && (
         <div className="mt-3 flex items-center gap-3" role="group" aria-label={`Colours for ${product.name}`}>

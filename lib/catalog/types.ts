@@ -60,8 +60,8 @@ export type Product = {
   category: string;
   /** Unisex pieces list both. */
   gender: Gender[];
-  /** Base price in EUR. Market prices are derived in `lib/currency.ts`. */
-  priceEUR: number;
+  /** Price in US dollars. Every order, to every destination, is charged in USD. */
+  price: number;
   sizes: Size[];
   variants: Variant[];
   tagline: string;

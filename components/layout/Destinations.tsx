@@ -1,11 +1,10 @@
-import { currencies } from "@/lib/currency";
 import { countriesByRegion, regions } from "@/lib/markets";
 
 /** Every destination the house delivers to, grouped by region. */
 export function Destinations() {
   return (
     <div className="mt-8 space-y-10">
-      <p className="text-[0.8125rem] text-stone">Delivery times are in business days from dispatch.</p>
+      <p className="text-[0.8125rem] text-stone">All prices are in US dollars and charged in USD. Delivery times are in business days from dispatch.</p>
       {countriesByRegion().map((group) => (
         <div key={group.region}>
           <div className="flex flex-col gap-1 border-b border-ink/20 pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
@@ -21,9 +20,6 @@ export function Destinations() {
                     Destination
                   </th>
                   <th scope="col" className="label-sm py-3 pr-4 font-normal text-stone">
-                    Currency
-                  </th>
-                  <th scope="col" className="label-sm py-3 pr-4 font-normal text-stone">
                     Delivery
                   </th>
                   <th scope="col" className="label-sm py-3 font-normal text-stone">
@@ -37,7 +33,6 @@ export function Destinations() {
                     <th scope="row" className="py-2.5 pr-4 font-normal text-ink">
                       {c.name}
                     </th>
-                    <td className="py-2.5 pr-4 tabular-nums">{currencies[c.currency].code}</td>
                     <td className="py-2.5 pr-4 whitespace-nowrap tabular-nums">{c.delivery[0]}–{c.delivery[1]} days</td>
                     <td className="py-2.5">{c.eu ? "VAT included" : "Prepaid at checkout"}</td>
                   </tr>

@@ -2,7 +2,6 @@
 
 import { ChevronDown } from "lucide-react";
 import { useId } from "react";
-import { currencies } from "@/lib/currency";
 import { countriesByRegion } from "@/lib/markets";
 import { useHydrated } from "@/lib/store/persistent";
 import { useShipTo } from "@/lib/store/shop";
@@ -10,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 const groups = countriesByRegion();
 
-/** "Ship to" — the delivery country, which also sets the currency. */
+/** "Ship to" — the delivery country (delivery time, duties, checkout address). Prices are always USD. */
 export function CountrySelect({ className, label = "Ship to", stacked }: { className?: string; label?: string; stacked?: boolean }) {
   const { country, setCountry } = useShipTo();
   const hydrated = useHydrated();
@@ -34,7 +33,7 @@ export function CountrySelect({ className, label = "Ship to", stacked }: { class
             <optgroup key={g.region} label={g.name} className="bg-ivory text-ink">
               {g.countries.map((c) => (
                 <option key={c.code} value={c.code} className="bg-ivory text-ink">
-                  {c.name} — {currencies[c.currency].code}
+                  {c.name}
                 </option>
               ))}
             </optgroup>

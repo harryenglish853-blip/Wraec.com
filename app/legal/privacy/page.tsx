@@ -33,7 +33,7 @@ export default function PrivacyPage() {
             <ul>
               <li>Details you give us: your name, email address, delivery address and the content of messages you send.</li>
               <li>Order information: the pieces you buy, sizes, and payment confirmation (card details are handled by our payment provider and never stored by us).</li>
-              <li>Preferences kept on your own device: your bag, wishlist, selected currency and, in preview mode, your account profile.</li>
+              <li>Preferences kept on your own device: your bag, wishlist, delivery country and, in preview mode, your account profile.</li>
             </ul>
           ),
         },
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
           id: "storage",
           title: "Cookies & local storage",
           body: (
-            <p>The website uses your browser&apos;s local storage to remember your bag, wishlist and currency. No advertising cookies are used. You may clear this storage at any time in your browser settings.</p>
+            <p>The website uses one functional cookie, set from your approximate location on your first visit, to preselect your delivery country, and your browser&apos;s local storage to remember your bag, wishlist and delivery country. No advertising cookies are used. You may clear this storage at any time in your browser settings.</p>
           ),
         },
         {

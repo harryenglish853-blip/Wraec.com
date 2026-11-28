@@ -37,7 +37,7 @@ function WishCard({ item }: { item: WishItem }) {
           </TLink>
           <p className="mt-1 text-[0.8125rem] text-graphite">{colours[item.colour].name}</p>
         </div>
-        <Price eur={product.priceEUR} className="pt-1 text-[0.8125rem]" />
+        <Price usd={product.price} className="pt-1 text-[0.8125rem]" />
       </div>
       <div className="mt-5 flex gap-2">
         <label className="sr-only" htmlFor={`size-${item.slug}-${item.colour}`}>

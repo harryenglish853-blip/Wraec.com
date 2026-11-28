@@ -30,7 +30,7 @@ reviewing the experience on any device; production is the Next.js app.
 | Homepage — rack, manifesto, campaign film, editorial chapters, collections, house story, pinned Signature gallery, craft, closing campaign + newsletter | `app/page.tsx`, `components/home/*` |
 | Collections (live + forthcoming divisions) with colour / line filters and sorting | `app/collections/*`, `components/collection/*` |
 | Product pages — gallery, lightbox, colours, sizes, size guide, add to bag, wishlist, details, related | `app/products/[slug]`, `components/product/*` |
-| Bag drawer + bag page, wishlist, preview accounts, search overlay + page, currency selector | `components/cart`, `components/account`, `components/layout` |
+| Bag drawer + bag page, wishlist, preview accounts, search overlay + page, ship-to country selector | `components/cart`, `components/account`, `components/layout` |
 | The House, Contact, Shipping & Returns, Privacy, Terms, 404 | `app/house`, `app/contact`, `app/client-services`, `app/legal` |
 | Intro loader, page-curtain transitions, reveals, parallax | `components/layout/IntroLoader.tsx`, `components/motion/*` |
 | SEO — metadata, Open Graph image, JSON-LD, sitemap, robots, manifest | `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts` |
@@ -48,14 +48,14 @@ All product data lives in `lib/catalog/`:
 
 `lib/markets.ts` lists every destination — **the United States, Canada, the European Union, the United Kingdom,
 Switzerland, Liechtenstein, Norway, Iceland and Asia** (Japan, South Korea, mainland China, Hong Kong, Macao, Taiwan,
-Singapore, South-East Asia, India, the Gulf and Israel) — each with its currency, delivery estimate and duty treatment.
-That one list drives the **Ship to** selector (menu, footer, bag, account), prices, the delivery note on product pages
+Singapore, South-East Asia, India, the Gulf and Israel) — each with its delivery estimate and duty treatment.
+That one list drives the **Ship to** selector (menu, footer, bag, account), the delivery note on product pages
 and in the bag, the Shipping & Returns page, and the country Stripe Checkout accepts. Add or remove a country there.
 Russia and Belarus are excluded (EU restrictions on luxury-goods exports), as are comprehensively sanctioned destinations.
 
-First visits open in the visitor's own market: on Vercel, `proxy.ts` stores the edge geo country in a cookie;
-elsewhere the browser language is used. Prices are shown in USD, CAD, EUR, GBP, CHF, JPY, KRW, CNY, HKD, SGD or AED,
-derived from the EUR base in `lib/currency.ts` — replace them with per-market price lists before launch.
+**Every order is priced and charged in US dollars (USD)**, whatever the destination — product prices live in
+`lib/catalog/products.ts` as USD. First visits preselect the visitor's delivery country: on Vercel, `proxy.ts` stores
+the edge geo country in a cookie; elsewhere the browser language is used.
 
 ### The Rack — garment cutouts
 
@@ -83,13 +83,13 @@ Nothing on the site pretends to be connected. Each integration point is isolated
 
 | Feature | Status without configuration | To connect |
 | --- | --- | --- |
-| **Checkout / payments** | `/api/checkout` returns *not configured*; the bag offers to send the order to a client advisor instead. | Set `STRIPE_SECRET_KEY`. Each Stripe Checkout session is locked to the visitor's delivery country: prices recalculated server-side in that country's currency, shipping address limited to that country, complimentary express delivery with the destination's estimate. Success returns to `/checkout/success`. |
+| **Checkout / payments** | `/api/checkout` returns *not configured*; the bag offers to send the order to a client advisor instead. | Set `STRIPE_SECRET_KEY`. Every Stripe Checkout session charges USD (prices recalculated server-side from the catalogue) and is locked to the visitor's delivery country: shipping address limited to that country, complimentary express delivery with the destination's estimate. Success returns to `/checkout/success`. |
 | **Taxes & duties** | EU prices are VAT-inclusive; elsewhere the site says duties and taxes are settled at checkout. | Set `STRIPE_AUTOMATIC_TAX=true` after registering for tax in each market in Stripe (VAT / GST / US sales tax). Import duties outside the EU need a duty-paid (DDP) carrier service or a cross-border provider (e.g. Global-e, Zonos) before launch — until one is connected, adjust the duties copy in `lib/markets.ts`. |
 | **Newsletter & register interest** | In development, sign-ups succeed with a visible *preview* note. In production, visitors are told the list opens shortly. | Set `NEWSLETTER_WEBHOOK_URL` — each sign-up is POSTed as JSON. |
 | **Contact form** | Same behaviour as the newsletter. | Set `CONTACT_WEBHOOK_URL`. |
 | **Customer accounts** | *Preview accounts*: profile kept in the visitor's browser only, no password, clearly labelled. | Replace `useAccount` in `lib/store/shop.ts` and `components/account/AccountView.tsx` with your auth provider (Auth.js, Clerk, Shopify Customer Accounts…). |
 | **Inventory & orders** | Static catalogue in `lib/catalog`. | Swap the catalogue functions in `lib/catalog/index.ts` for your commerce backend (Shopify Storefront API, Medusa, Commerce Layer…). |
-| **Bag, wishlist, currency** | Fully functional, stored in the visitor's browser. | Optionally sync to the backend once accounts exist. |
+| **Bag, wishlist, delivery country** | Fully functional, stored in the visitor's browser. | Optionally sync to the backend once accounts exist. |
 
 ## Before launch — content to confirm
 

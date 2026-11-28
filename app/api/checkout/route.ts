@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { allSizes, colours, getProduct, getVariant, hasColour } from "@/lib/catalog";
 import type { ColourKey, Size } from "@/lib/catalog";
-import { currencies, priceIn } from "@/lib/currency";
+import { CURRENCY, toCents } from "@/lib/currency";
 import { deliveryText, getShipCountry } from "@/lib/markets";
 import type { ShipCountry } from "@/lib/markets";
 import { MAX_QTY } from "@/lib/store/limits";
@@ -10,10 +10,10 @@ import { MAX_QTY } from "@/lib/store/limits";
  * INTEGRATION POINT — Stripe Checkout.
  *
  * Set STRIPE_SECRET_KEY (and NEXT_PUBLIC_SITE_URL) to create real hosted
- * checkout sessions. Each session is locked to the visitor's delivery
- * country: prices are recalculated here in that country's currency, the
- * shipping address must be in that country, and the complimentary express
- * delivery option carries that destination's delivery estimate.
+ * checkout sessions. Every order is charged in US dollars, with prices
+ * recalculated here from the catalogue. Each session is locked to the
+ * visitor's delivery country: the shipping address must be in that country,
+ * and the complimentary express delivery option carries its delivery estimate.
  *
  * Optional: STRIPE_AUTOMATIC_TAX=true turns on Stripe Tax (VAT, GST, sales
  * tax) — register for tax in each market in the Stripe dashboard first.
@@ -66,8 +66,7 @@ export async function POST(request: Request) {
   }
 
   const { country } = order;
-  const currency = country.currency;
-  const minor = currencies[currency].minor;
+  const currency = CURRENCY.toLowerCase();
   const automaticTax = process.env.STRIPE_AUTOMATIC_TAX === "true";
   const origin = process.env.NEXT_PUBLIC_SITE_URL ?? new URL(request.url).origin;
 
@@ -84,7 +83,7 @@ export async function POST(request: Request) {
   const rate = "shipping_options[0][shipping_rate_data]";
   form.set(`${rate}[type]`, "fixed_amount");
   form.set(`${rate}[fixed_amount][amount]`, "0");
-  form.set(`${rate}[fixed_amount][currency]`, currency.toLowerCase());
+  form.set(`${rate}[fixed_amount][currency]`, currency);
   form.set(`${rate}[display_name]`, `Complimentary express delivery — ${deliveryText(country)}`);
   form.set(`${rate}[delivery_estimate][minimum][unit]`, "business_day");
   form.set(`${rate}[delivery_estimate][minimum][value]`, String(country.delivery[0]));
@@ -99,11 +98,11 @@ export async function POST(request: Request) {
   order.lines.forEach((line, i) => {
     const product = getProduct(line.slug)!;
     const variant = getVariant(product, line.colour);
-    const unit = priceIn(product.priceEUR, currency) * minor;
+
     const p = `line_items[${i}]`;
     form.set(`${p}[quantity]`, String(line.qty));
-    form.set(`${p}[price_data][currency]`, currency.toLowerCase());
-    form.set(`${p}[price_data][unit_amount]`, String(Math.round(unit)));
+    form.set(`${p}[price_data][currency]`, currency);
+    form.set(`${p}[price_data][unit_amount]`, String(toCents(product.price)));
     form.set(`${p}[price_data][product_data][name]`, `${product.name} — ${colours[line.colour].name}, ${line.size}`);
     form.set(`${p}[price_data][product_data][images][0]`, `${origin}${variant.images[0].src}`);
     form.set(`${p}[price_data][product_data][metadata][sku]`, variant.sku);

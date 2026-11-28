@@ -4,11 +4,11 @@ import { X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { LinkButton } from "@/components/ui/Button";
-import { Money } from "@/components/ui/Price";
+import { Price } from "@/components/ui/Price";
 import { DeliveryNote } from "@/components/ui/DeliveryNote";
 import { TLink } from "@/components/ui/TLink";
 import { useHydrated } from "@/lib/store/persistent";
-import { clearAdded, useCart, useCurrency, useLastAdded, useOverlay } from "@/lib/store/shop";
+import { clearAdded, useCart, useLastAdded, useOverlay } from "@/lib/store/shop";
 import { useDialog } from "@/lib/useDialog";
 import { EASE_CURTAIN, EASE_LUXE } from "@/lib/utils";
 import { BagLine } from "./BagLine";
@@ -19,7 +19,6 @@ export function BagDrawer() {
   const open = overlay === "bag";
   const ref = useRef<HTMLElement>(null);
   const cart = useCart();
-  const { currency } = useCurrency();
   const hydrated = useHydrated();
   const lastAdded = useLastAdded();
   useDialog(open, close, ref);
@@ -117,7 +116,7 @@ export function BagDrawer() {
               <div className="border-t border-ink/10 px-6 pt-6 pb-8 md:px-8">
                 <div className="flex items-baseline justify-between">
                   <span className="eyebrow">Subtotal</span>
-                  <Money amount={cart.subtotal(currency)} className="font-serif text-2xl" />
+                  <Price usd={cart.subtotal} code className="font-serif text-2xl" />
                 </div>
                 <DeliveryNote className="mt-2 text-[0.8125rem] text-graphite" />
                 <CheckoutButton className="mt-6" />

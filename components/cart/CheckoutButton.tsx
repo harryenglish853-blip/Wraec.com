@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { TLink } from "@/components/ui/TLink";
 import { colours } from "@/lib/catalog";
-import { useCart, useCurrency, useShipTo } from "@/lib/store/shop";
+import { useCart, useShipTo } from "@/lib/store/shop";
 
 type State = { status: "idle" } | { status: "loading" } | { status: "unavailable"; message: string } | { status: "error"; message: string };
 
@@ -15,7 +15,6 @@ type State = { status: "idle" } | { status: "loading" } | { status: "unavailable
  */
 export function CheckoutButton({ className }: { className?: string }) {
   const cart = useCart();
-  const { currency } = useCurrency();
   const { country } = useShipTo();
   const [state, setState] = useState<State>({ status: "idle" });
 
@@ -31,7 +30,6 @@ export function CheckoutButton({ className }: { className?: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           country: country.code,
-          currency,
           lines: cart.lines.map(({ slug, colour, size, qty }) => ({ slug, colour, size, qty })),
         }),
       });
@@ -60,7 +58,7 @@ export function CheckoutButton({ className }: { className?: string }) {
           <div className="mt-4 border border-ink/15 p-4 text-[0.8125rem] leading-relaxed text-graphite">
             <p>{state.message}</p>
             <TLink
-              href={`/contact?subject=order&message=${encodeURIComponent(`I would like to order:\n${orderSummary}\nDeliver to: ${country.name} (${currency})`)}`}
+              href={`/contact?subject=order&message=${encodeURIComponent(`I would like to order:\n${orderSummary}\nDeliver to: ${country.name}`)}`}
               className="eyebrow link-static mt-3 inline-block text-ink"
             >
               Place this order with a Client Advisor

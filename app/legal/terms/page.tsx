@@ -39,7 +39,7 @@ export default function TermsPage() {
           id: "prices",
           title: "Prices & payment",
           body: (
-            <p>Prices are shown in the currency of the delivery country you select under “Ship to”. Prices in the European Union include VAT; elsewhere, applicable taxes and duties are shown and settled at checkout. Payment is taken securely by our payment provider at the time of order.</p>
+            <p>All prices are shown and charged in US dollars (USD), whatever the delivery country; any currency conversion is made by your card issuer. Prices for delivery within the European Union include VAT; elsewhere, applicable taxes and duties are shown and settled at checkout. Payment is taken securely by our payment provider at the time of order.</p>
           ),
         },
         {
@@ -47,7 +47,7 @@ export default function TermsPage() {
           title: "Delivery & returns",
           body: (
             <p>
-              We deliver to the United States, Canada, Europe and Asia. Each order is priced and charged in the currency of its delivery country. Delivery times and our returns policy are described in <TLink href="/client-services/shipping-returns">Shipping & Returns</TLink>. Your statutory rights are not affected.
+              We deliver to the United States, Canada, Europe and Asia. Every order is priced and charged in US dollars. Delivery times and our returns policy are described in <TLink href="/client-services/shipping-returns">Shipping & Returns</TLink>. Your statutory rights are not affected.
             </p>
           ),
         },

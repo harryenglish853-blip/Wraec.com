@@ -38,8 +38,8 @@ export function ProductPage({ product }: { product: Product }) {
       image: v.images.map((i) => `${site.url}${i.src}`),
       offers: {
         "@type": "Offer",
-        priceCurrency: "EUR",
-        price: product.priceEUR,
+        priceCurrency: "USD",
+        price: product.price,
         availability: v.available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
         url: `${site.url}/products/${product.slug}${v.colour === variant.colour ? "" : `?colour=${v.colour}`}`,
       },
