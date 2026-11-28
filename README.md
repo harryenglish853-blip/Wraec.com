@@ -13,6 +13,26 @@ npm run lint
 
 Deploy on Vercel with zero configuration. Add the environment variables below when the integrations are ready.
 
+## Deploying to wreac.co (Vercel)
+
+The site needs a Node.js host (API routes for checkout, newsletter and contact; `proxy.ts`; image
+optimisation). It is built for **Vercel**:
+
+1. **Account & plan** — sign up at vercel.com with your GitHub account. A store selling products needs the **Pro**
+   plan (Hobby is for non-commercial use).
+2. **Import** — *Add New → Project → Import* `Wraec.com` from GitHub. Vercel detects Next.js; keep the defaults
+   (build `next build`, Node 20.9 or newer). Production deploys from `main`; every other branch and pull request gets
+   its own preview URL.
+3. **Environment variables** (*Settings → Environment Variables*) — `NEXT_PUBLIC_SITE_URL=https://wreac.co`, and when
+   ready `STRIPE_SECRET_KEY`, `STRIPE_AUTOMATIC_TAX`, `NEWSLETTER_WEBHOOK_URL`, `CONTACT_WEBHOOK_URL`
+   (see `.env.example`). Redeploy after changing them.
+4. **Domain** (*Settings → Domains*) — add `wreac.co` and `www.wreac.co` (redirect `www` to the apex). At your domain
+   registrar, create the DNS records Vercel displays — typically an `A` record for `@` and a `CNAME` for `www`.
+   HTTPS certificates are issued automatically once DNS resolves.
+5. **Check** — open https://wreac.co, then run a Stripe test-mode checkout before switching Stripe to live keys.
+
+Security headers (HSTS, nosniff, frame and referrer policies) are set in `next.config.ts`.
+
 ## Hosted prototype
 
 `npm run prototype` builds a self-contained, client-side version of the site into `prototype/dist`
