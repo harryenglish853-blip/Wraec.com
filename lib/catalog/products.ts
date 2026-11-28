@@ -5,7 +5,8 @@ import type { ColourKey, Media, Product, Variant } from "./types";
 /*
  * Collection 001 — Ready-to-Wear.
  *
- * Imagery: the house's own product photography (public/media/products).
+ * Imagery: the house's own product photography (public/media/products),
+ * including the six-view studio sheets where they exist. Colours: Noir, Loden, Ecru.
  * Prices are not set yet. Add `price` (in US dollars) to each piece when
  * pricing is decided — every order is charged in USD.
  * Copy, prices and material notes are drafts written from what is visible
@@ -40,11 +41,42 @@ function gallery(
   ];
 }
 
-function variant(slug: string, code: string, colour: ColourKey, name: string, main: "front" | "back" = "front", focus?: string): Variant {
+/**
+ * Full studio set: the main photograph plus the six-view sheet (front or back,
+ * three-quarter, close-up, woven label and hem).
+ */
+function studioGallery(slug: string, colour: ColourKey, name: string, main: "front" | "back", focus?: string): Media[] {
+  const c = colours[colour].name;
+  const base = `/media/products/${slug}-${colour}`;
+  const other =
+    main === "back"
+      ? media(`${base}-front-alt.jpg`, `${name} in ${c}, front view`, "front")
+      : media(`${base}-back.jpg`, `${name} in ${c}, back view`, "back");
+  return [
+    media(`${base}-${main}.jpg`, `${name} in ${c}, ${main} view`, main, focus),
+    media(`${base}-three-quarter.jpg`, `${name} in ${c}, three-quarter view${main === "back" ? " from behind" : ""}`, "three-quarter"),
+    other,
+    media(`${base}-macro.jpg`, `${name} in ${c}, close-up of the raised embroidery`, "macro"),
+    media(`${base}-label.jpg`, `${name} in ${c}, ribbed collar and woven Collection 001 label`, "label"),
+    media(`${base}-hem.jpg`, `${name} in ${c}, sleeve hem and topstitching`, "hem"),
+  ];
+}
+
+const COLOUR_CODES: Record<ColourKey, string> = { black: "NR", olive: "LD", ecru: "EC" };
+
+function variant(
+  slug: string,
+  code: string,
+  colour: ColourKey,
+  name: string,
+  main: "front" | "back" = "front",
+  focus?: string,
+  studio = false,
+): Variant {
   return {
     colour,
-    sku: `WR001-${code}-${colour === "black" ? "NR" : "LD"}`,
-    images: gallery(slug, colour, name, main, focus),
+    sku: `WR001-${code}-${COLOUR_CODES[colour]}`,
+    images: studio ? studioGallery(slug, colour, name, main, focus) : gallery(slug, colour, name, main, focus),
     available: true,
   };
 }
@@ -59,6 +91,69 @@ const base = {
 };
 
 export const products: Product[] = [
+  {
+    ...base,
+    slug: "aesc-outline-tee",
+    name: "Æ Outline Tee",
+    line: "signature",
+    rank: 5,
+    releasedAt: "2026-10-01",
+    tagline: "The monogram, drawn as a single raised line.",
+    description:
+      "A monumental Æ traced in a raised tonal outline, its long diagonal running from hem to shoulder. The letterform is drawn rather than filled — architecture in relief, in undyed Ecru.",
+    details: [
+      "Monumental Æ outlined in raised tonal relief",
+      "Ribbed crew neck",
+      "Dropped shoulder, elbow-length sleeve",
+      "Woven Collection 001 label at the neck",
+    ],
+    materials: COMMON_MATERIALS,
+    craftsmanship: "The outline is built from a corded relief that follows every curve of the letterform, so the Æ reads as a single continuous line.",
+    tags: ["monogram", "aesc", "outline", "statement"],
+    variants: [variant("aesc-outline-tee", "AOL", "ecru", "Æ Outline Tee", "front", "62% 55%")],
+  },
+  {
+    ...base,
+    slug: "grand-wordmark-tee",
+    name: "Grand Wordmark Tee",
+    line: "maison",
+    rank: 7,
+    releasedAt: "2026-10-01",
+    tagline: "The house name, at full scale.",
+    description:
+      "The Wræc wordmark set across the chest at full width in deep tonal relief — the most direct statement of the house, kept quiet by colour.",
+    details: [
+      "Full-width Wræc wordmark in raised tonal embroidery",
+      "Ribbed crew neck",
+      "Dropped shoulder, elbow-length sleeve",
+      "Woven Collection 001 label at the neck",
+    ],
+    materials: COMMON_MATERIALS,
+    craftsmanship: "Each letter is padded beneath the embroidery so the wordmark stands proud of the cloth and catches the light.",
+    tags: ["wordmark", "logo", "statement"],
+    variants: [variant("grand-wordmark-tee", "GWM", "ecru", "Grand Wordmark Tee", "front", "50% 26%")],
+  },
+  {
+    ...base,
+    slug: "colonnade-tee",
+    name: "Colonnade Tee",
+    line: "atelier",
+    rank: 10,
+    releasedAt: "2026-10-01",
+    tagline: "Raised columns beneath the wordmark.",
+    description:
+      "Three raised columns descend from a curved neckline yoke, with the wordmark set just beneath the collar — a façade drawn in cloth.",
+    details: [
+      "Curved neckline yoke framing the Wræc wordmark",
+      "Three raised vertical seams, yoke to hem",
+      "Ribbed crew neck",
+      "Woven Collection 001 label at the neck",
+    ],
+    materials: COMMON_MATERIALS,
+    craftsmanship: "The columns are stitched as raised, corded seams, kept perfectly parallel from the yoke to the hem.",
+    tags: ["wordmark", "seam", "column", "architectural"],
+    variants: [variant("colonnade-tee", "CLN", "ecru", "Colonnade Tee", "front", "50% 30%")],
+  },
   {
     ...base,
     slug: "grand-aesc-tee",
@@ -79,7 +174,7 @@ export const products: Product[] = [
     craftsmanship:
       "The monogram is padded beneath the embroidery to give it depth, then finished tone-on-tone so the letterform sits in the cloth like a carving.",
     tags: ["monogram", "aesc", "statement", "embroidery"],
-    variants: [variant("grand-aesc-tee", "GAE", "olive", "Grand Æ Tee", "front", "50% 40%")],
+    variants: [variant("grand-aesc-tee", "GAE", "olive", "Grand Æ Tee", "front", "50% 40%", true)],
   },
   {
     ...base,
@@ -103,7 +198,7 @@ export const products: Product[] = [
     tags: ["monogram", "aesc", "emblem", "essential"],
     variants: [
       variant("aesc-monogram-tee", "AMN", "black", "Æ Monogram Tee", "front", "50% 34%"),
-      variant("aesc-monogram-tee", "AMN", "olive", "Æ Monogram Tee", "front", "50% 34%"),
+      variant("aesc-monogram-tee", "AMN", "olive", "Æ Monogram Tee", "front", "50% 34%", true),
     ],
   },
   {
@@ -126,7 +221,7 @@ export const products: Product[] = [
     craftsmanship:
       "The arc is cut as a separate panel and joined with a corded seam, so the line holds its shape through wear.",
     tags: ["monogram", "aesc", "seam", "asymmetric"],
-    variants: [variant("aesc-arc-tee", "ARC", "black", "Æ Arc Tee", "front", "60% 60%")],
+    variants: [variant("aesc-arc-tee", "ARC", "black", "Æ Arc Tee", "front", "60% 60%", true)],
   },
   {
     ...base,
@@ -137,9 +232,10 @@ export const products: Product[] = [
     releasedAt: "2026-10-01",
     tagline: "The monogram, carried on the back.",
     description:
-      "Named for the French word for back. A grand Æ is raised across the shoulders and framed by a curved yoke and raglan seaming — the piece that announces itself as you leave the room.",
+      "Named for the French word for back. The front is left entirely plain; a grand Æ is raised across the shoulders, framed by a curved yoke and raglan seaming — the piece that announces itself as you leave the room.",
     details: [
       "Grand Æ monogram in raised tonal embroidery across the back",
+      "Plain front",
       "Curved back yoke and raglan seam",
       "Ribbed crew neck",
       "Woven Collection 001 label at the neck",
@@ -148,14 +244,14 @@ export const products: Product[] = [
     craftsmanship:
       "The yoke is cut on a curve that follows the shoulder blades, giving the monogram a frame that moves with the body.",
     tags: ["monogram", "aesc", "back", "yoke"],
-    variants: [variant("aesc-dos-tee", "DOS", "black", "Æ Dos Tee", "back", "56% 30%")],
+    variants: [variant("aesc-dos-tee", "DOS", "black", "Æ Dos Tee", "back", "56% 30%", true)],
   },
   {
     ...base,
     slug: "wordmark-tee",
     name: "Wræc Wordmark Tee",
     line: "maison",
-    rank: 5,
+    rank: 6,
     releasedAt: "2026-10-01",
     tagline: "The house name, raised in tonal relief.",
     description:
@@ -171,7 +267,7 @@ export const products: Product[] = [
     tags: ["wordmark", "logo", "essential"],
     variants: [
       variant("wordmark-tee", "WMK", "black", "Wræc Wordmark Tee", "front", "50% 30%"),
-      variant("wordmark-tee", "WMK", "olive", "Wræc Wordmark Tee", "front", "50% 30%"),
+      variant("wordmark-tee", "WMK", "olive", "Wræc Wordmark Tee", "front", "50% 30%", true),
     ],
   },
   {
@@ -179,7 +275,7 @@ export const products: Product[] = [
     slug: "plaque-tee",
     name: "Wræc Plaque Tee",
     line: "maison",
-    rank: 6,
+    rank: 8,
     releasedAt: "2026-10-01",
     tagline: "A wordmark set within a raised tablet.",
     description:
@@ -200,7 +296,7 @@ export const products: Product[] = [
     slug: "meridian-tee",
     name: "Meridian Tee",
     line: "atelier",
-    rank: 7,
+    rank: 9,
     releasedAt: "2026-10-01",
     tagline: "A vertical line drawn from collar to hem.",
     description:
@@ -221,7 +317,7 @@ export const products: Product[] = [
     slug: "contour-wordmark-tee",
     name: "Contour Wordmark Tee",
     line: "atelier",
-    rank: 8,
+    rank: 11,
     releasedAt: "2026-10-01",
     tagline: "Curved panels that sculpt the silhouette.",
     description:
@@ -242,7 +338,7 @@ export const products: Product[] = [
     slug: "yoke-wordmark-tee",
     name: "Yoke Wordmark Tee",
     line: "atelier",
-    rank: 9,
+    rank: 12,
     releasedAt: "2026-10-01",
     tagline: "The wordmark, crowned by a curved yoke.",
     description:
@@ -263,7 +359,7 @@ export const products: Product[] = [
     slug: "aesc-contour-tee",
     name: "Æ Contour Tee",
     line: "atelier",
-    rank: 10,
+    rank: 13,
     releasedAt: "2026-10-01",
     tagline: "Sculpted panels with an emblem at the heart.",
     description:
@@ -277,6 +373,9 @@ export const products: Product[] = [
     materials: COMMON_MATERIALS,
     craftsmanship: "Six panels are cut and joined so that each seam follows the natural line of the torso.",
     tags: ["monogram", "aesc", "panel", "contour"],
-    variants: [variant("aesc-contour-tee", "ACN", "olive", "Æ Contour Tee", "front", "60% 34%")],
+    variants: [
+      variant("aesc-contour-tee", "ACN", "olive", "Æ Contour Tee", "front", "60% 34%"),
+      variant("aesc-contour-tee", "ACN", "ecru", "Æ Contour Tee", "front", "60% 34%", true),
+    ],
   },
 ];

@@ -20,7 +20,7 @@ export function ProductPage({ product }: { product: Product }) {
     total: n.total,
   };
   const variant = product.variants[0];
-  const detail = variant.images.find((i) => i.view === "detail") ?? variant.images[0];
+  const detail = variant.images.find((i) => i.view === "detail" || i.view === "macro") ?? variant.images[0];
 
   const jsonLd = {
     "@context": "https://schema.org",

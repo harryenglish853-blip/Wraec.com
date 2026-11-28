@@ -108,3 +108,65 @@ export function ChapterLoden() {
     </section>
   );
 }
+
+/** Chapter III — Ecru: undyed cloth on a deep, warm ground. */
+export function ChapterEcru() {
+  return (
+    <section className="bg-[#241c16] py-28 text-ivory md:py-44" aria-labelledby="chapter-ecru">
+      <div className="gutter grid gap-y-16 md:grid-cols-12 md:gap-x-8">
+        <div className="flex flex-col justify-end md:col-span-4 md:pb-24">
+          <Reveal>
+            <p className="eyebrow text-champagne">Chapter III</p>
+          </Reveal>
+          <RevealText id="chapter-ecru" text="Ecru" className="display mt-6 text-[clamp(4.5rem,11vw,10rem)]" />
+          <Reveal delay={0.2}>
+            <p className="mt-8 max-w-sm text-[0.9375rem] leading-relaxed text-ivory/70">
+              The colour of cloth left undyed — warm, quiet and close to the skin. Here the relief is read in soft light: a
+              monogram drawn as a single line, a colonnade of raised seams, the house name at full scale.
+            </p>
+            <TextLink href="/collections/ready-to-wear?colour=ecru" className="mt-10 text-ivory">
+              Explore Ecru
+            </TextLink>
+          </Reveal>
+        </div>
+        <div className="md:col-span-7 md:col-start-6">
+          <ParallaxImage
+            image={{ src: "/media/products/aesc-outline-tee-ecru-front.jpg", alt: "The Æ Outline Tee in Ecru — a monumental Æ traced in raised relief", focus: "60% 50%" }}
+            sizes="(min-width: 768px) 58vw, 100vw"
+            className="aspect-[4/5] md:aspect-[5/6]"
+          />
+          <Caption>Æ Outline Tee — Ecru</Caption>
+        </div>
+      </div>
+      <div className="gutter mt-16 grid grid-cols-2 gap-x-3 gap-y-12 md:mt-28 md:grid-cols-12 md:gap-x-8">
+        <div className="md:col-span-4">
+          <ParallaxImage
+            image={{ src: "/media/products/colonnade-tee-ecru-detail.jpg", alt: "Colonnade Tee in Ecru — raised columns beneath the wordmark" }}
+            sizes="(min-width: 768px) 31vw, 50vw"
+            className="aspect-square"
+            intensity={5}
+          />
+          <Caption>Colonnade Tee — detail</Caption>
+        </div>
+        <div className="md:col-span-4 md:mt-24">
+          <ParallaxImage
+            image={{ src: "/media/products/aesc-contour-tee-ecru-macro.jpg", alt: "Æ Contour Tee in Ecru — the raised Æ beside a curved seam" }}
+            sizes="(min-width: 768px) 31vw, 50vw"
+            className="aspect-square"
+            intensity={5}
+          />
+          <Caption>Æ Contour Tee — detail</Caption>
+        </div>
+        <div className="col-span-2 md:col-span-4 md:mt-48">
+          <ParallaxImage
+            image={{ src: "/media/products/grand-wordmark-tee-ecru-detail.jpg", alt: "Grand Wordmark Tee in Ecru — the house name in deep relief" }}
+            sizes="(min-width: 768px) 31vw, 100vw"
+            className="aspect-[4/3] md:aspect-square"
+            intensity={5}
+          />
+          <Caption>Grand Wordmark Tee — detail</Caption>
+        </div>
+      </div>
+    </section>
+  );
+}

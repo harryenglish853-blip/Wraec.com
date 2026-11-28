@@ -7,6 +7,7 @@ import { LinkButton } from "@/components/ui/Button";
 import { Price } from "@/components/ui/Price";
 import { DeliveryNote } from "@/components/ui/DeliveryNote";
 import { TLink } from "@/components/ui/TLink";
+import { colourList, inWords, products } from "@/lib/catalog";
 import { useHydrated } from "@/lib/store/persistent";
 import { clearAdded, useCart, useLastAdded, useOverlay } from "@/lib/store/shop";
 import { useDialog } from "@/lib/useDialog";
@@ -88,7 +89,7 @@ export function BagDrawer() {
                   <span className="font-serif text-6xl font-light text-ink/20">Æ</span>
                   <p className="mt-6 font-serif text-2xl">Your bag is empty.</p>
                   <p className="mt-3 max-w-xs text-[0.875rem] text-graphite">
-                    Begin with Collection 001 — ten pieces in Noir and Loden.
+                    Begin with Collection 001 — {inWords(products.length)} pieces in {colourList()}.
                   </p>
                   <LinkButton href="/collections/ready-to-wear" className="mt-8">
                     Discover the Collection

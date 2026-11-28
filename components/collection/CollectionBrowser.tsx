@@ -49,7 +49,7 @@ function Chip({ active, onClick, children, swatch }: { active: boolean; onClick:
 export function CollectionBrowserWithParams(props: Omit<Props, "initialColour">) {
   const params = useSearchParams();
   const c = params.get("colour");
-  const initialColour = c === "black" || c === "olive" ? c : null;
+  const initialColour = c && c in colours ? (c as ColourKey) : null;
   return <CollectionBrowser {...props} initialColour={initialColour} />;
 }
 

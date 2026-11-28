@@ -1,6 +1,6 @@
 import { CollectionsShowcase } from "@/components/home/CollectionsShowcase";
 import { Craft } from "@/components/home/Craft";
-import { ChapterLoden, ChapterNoir } from "@/components/home/Editorial";
+import { ChapterEcru, ChapterLoden, ChapterNoir } from "@/components/home/Editorial";
 import { FinalCampaign } from "@/components/home/FinalCampaign";
 import { CampaignFilm } from "@/components/home/CampaignFilm";
 import { HouseStory } from "@/components/home/HouseStory";
@@ -28,6 +28,7 @@ export default function Home() {
       <CampaignFilm />
       <ChapterNoir />
       <ChapterLoden />
+      <ChapterEcru />
       <CollectionsShowcase />
       <HouseStory />
       <SignatureGallery />

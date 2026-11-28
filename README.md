@@ -42,7 +42,7 @@ All product data lives in `lib/catalog/`:
 - `products.ts` — every piece: name, line, EUR base price, sizes, colour variants with images, copy, materials, care.
 - `collections.ts` — curated collections (a filter over products) with their own hero, tone and copy. Set `status: "forthcoming"` for an atelier preview with a register-interest form.
 - `divisions.ts` — ready-to-wear, leather goods, accessories, watches, fine jewellery, fragrance, home. New divisions launch by adding products and publishing a collection — no layout changes.
-- `colours.ts` — colour names (Noir, Loden), lines (Signature Æ, Maison, Atelier) and the size chart.
+- `colours.ts` — colour names (Noir, Loden, Ecru), lines (Signature Æ, Maison, Atelier) and the size chart.
 
 ### Where the house ships
 
@@ -74,7 +74,8 @@ This writes `public/media/cutouts/<slug>-<colour>.webp` and regenerates `lib/cat
 
 ### Imagery
 
-- `public/media/products/` — the house's product photography, plus detail and collar crops generated from it.
+- `public/media/products/` — the house's product photography: main photographs, the six-view studio sheets split into
+  views (`-three-quarter`, `-back`, `-macro`, `-label`, `-hem`), and detail / collar crops for pieces without a sheet.
 - `public/media/textures/` — leather and antique-gold textures generated for the forthcoming divisions.
 - After adding or replacing images, update `lib/catalog/media-sizes.ts` (intrinsic width/height of each file).
 - **Campaign film:** set `site.campaign.heroVideo` in `lib/site.ts` (e.g. `/media/campaign/hero.mp4`) to replace the hero slideshow.

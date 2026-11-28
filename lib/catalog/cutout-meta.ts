@@ -2,12 +2,16 @@
 // neckX / neckY: where the hanger hook meets the collar, as fractions of the image.
 export const cutoutMeta: Record<string, { width: number; height: number; neckX: number; neckY: number }> = {
   "/media/cutouts/aesc-arc-tee-black.webp": { width: 1108, height: 1100, neckX: 0.5023, neckY: 0.0173 },
+  "/media/cutouts/aesc-contour-tee-ecru.webp": { width: 1083, height: 1100, neckX: 0.4991, neckY: 0.0182 },
   "/media/cutouts/aesc-contour-tee-olive.webp": { width: 1134, height: 1100, neckX: 0.5009, neckY: 0.0173 },
   "/media/cutouts/aesc-dos-tee-black.webp": { width: 1145, height: 1100, neckX: 0.5022, neckY: 0.0182 },
   "/media/cutouts/aesc-monogram-tee-black.webp": { width: 1171, height: 1100, neckX: 0.5017, neckY: 0.0173 },
   "/media/cutouts/aesc-monogram-tee-olive.webp": { width: 1170, height: 1100, neckX: 0.5009, neckY: 0.0173 },
+  "/media/cutouts/aesc-outline-tee-ecru.webp": { width: 1079, height: 1100, neckX: 0.5019, neckY: 0.0182 },
+  "/media/cutouts/colonnade-tee-ecru.webp": { width: 1061, height: 1100, neckX: 0.4995, neckY: 0.0173 },
   "/media/cutouts/contour-wordmark-tee-black.webp": { width: 1131, height: 1100, neckX: 0.5027, neckY: 0.0173 },
   "/media/cutouts/grand-aesc-tee-olive.webp": { width: 1105, height: 1100, neckX: 0.505, neckY: 0.0173 },
+  "/media/cutouts/grand-wordmark-tee-ecru.webp": { width: 1103, height: 1100, neckX: 0.5027, neckY: 0.0173 },
   "/media/cutouts/meridian-tee-black.webp": { width: 1116, height: 1100, neckX: 0.5018, neckY: 0.0173 },
   "/media/cutouts/plaque-tee-olive.webp": { width: 1126, height: 1100, neckX: 0.4996, neckY: 0.0173 },
   "/media/cutouts/wordmark-tee-black.webp": { width: 1166, height: 1100, neckX: 0.5013, neckY: 0.0173 },

@@ -9,7 +9,7 @@ export const collections: Collection[] = [
     kicker: "Collection 001",
     headline: "Proportion, held in quiet.",
     description:
-      "Oversized silhouettes cut to be worn with intention — the monogram, the wordmark and sculpted seams, finished tone-on-tone in Noir and Loden.",
+      "Oversized silhouettes cut to be worn with intention — the monogram, the wordmark and sculpted seams, finished tone-on-tone in Noir, Loden and Ecru.",
     hero: media(
       "/media/products/aesc-monogram-tee-olive-front.jpg",
       "Æ Monogram Tee in Loden, the monogram embroidered at the centre of the chest",
@@ -65,7 +65,7 @@ export const collections: Collection[] = [
     kicker: "Collection 001 — Autumn–Winter 2026",
     headline: "The complete first collection.",
     description:
-      "Ten pieces across three lines — Signature Æ, Maison and Atelier — in two colours chosen to recede: Noir and Loden.",
+      "Thirteen pieces across three lines — Signature Æ, Maison and Atelier — in three colours chosen to recede: Noir, Loden and Ecru.",
     hero: media(
       "/media/products/aesc-dos-tee-black-back.jpg",
       "Æ Dos Tee in Noir, seen from the back with the grand monogram across the shoulders",

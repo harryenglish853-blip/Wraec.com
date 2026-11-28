@@ -8,7 +8,7 @@
  * no component changes are required.
  */
 
-export type ColourKey = "black" | "olive";
+export type ColourKey = "black" | "olive" | "ecru";
 
 export type Colour = {
   key: ColourKey;
@@ -18,7 +18,7 @@ export type Colour = {
   hex: string;
 };
 
-export type MediaView = "front" | "back" | "detail" | "collar" | "campaign";
+export type MediaView = "front" | "back" | "three-quarter" | "detail" | "macro" | "collar" | "label" | "hem" | "campaign";
 
 export type Media = {
   src: string;

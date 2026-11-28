@@ -13,6 +13,12 @@ export const colours: Record<ColourKey, Colour> = {
     aliases: ["olive", "loden", "green", "khaki", "moss"],
     hex: "#4b4a2d",
   },
+  ecru: {
+    key: "ecru",
+    name: "Ecru",
+    aliases: ["ecru", "cream", "beige", "sand", "bone", "natural", "stone", "off-white", "neutral"],
+    hex: "#d9ccb3",
+  },
 };
 
 export const lines: Record<LineKey, { name: string; description: string }> = {

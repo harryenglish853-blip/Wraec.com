@@ -77,3 +77,17 @@ export function railNeighbours(product: Product) {
     total: ordered.length,
   };
 }
+
+const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+
+/** "thirteen" — numbers as words for editorial copy. */
+export function inWords(n: number) {
+  return WORDS[n] ?? String(n);
+}
+
+/** "Noir, Loden and Ecru" — every colour the collection comes in, in house order. */
+export function colourList(): string {
+  const used = (Object.keys(colours) as ColourKey[]).filter((c) => products.some((p) => hasColour(p, c)));
+  const names = used.map((c) => colours[c].name);
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : (names[0] ?? "");
+}

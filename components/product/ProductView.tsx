@@ -24,6 +24,18 @@ import { cn, EASE_LUXE, pad } from "@/lib/utils";
 import { Lightbox } from "./Lightbox";
 import { SizeGuide } from "./SizeGuide";
 
+const VIEW_LABELS: Record<string, string> = {
+  front: "Front",
+  back: "Back",
+  "three-quarter": "Three-quarter",
+  detail: "Detail",
+  macro: "Detail",
+  collar: "Collar & label",
+  label: "Label",
+  hem: "Hem",
+  campaign: "Campaign",
+};
+
 /** Shared by the stage garment and its neighbours so the rail reuses cached images. */
 const GARMENT_SIZES = "(min-width: 768px) 46vw, 90vw";
 
@@ -463,7 +475,14 @@ export function ProductView({ product, initialColour, collection, rail }: Props)
                 key={img.src}
                 type="button"
                 onClick={() => setLightbox(i)}
-                className={cn("group relative cursor-zoom-in overflow-hidden bg-studio", i === 0 ? "col-span-2 aspect-[4/3]" : "aspect-square")}
+                className={cn(
+                  "group relative cursor-zoom-in overflow-hidden bg-studio",
+                  i === 0
+                    ? "col-span-2 aspect-[4/3]"
+                    : i === images.length - 1 && images.length % 2 === 0
+                      ? "col-span-2 aspect-[2/1]"
+                      : "aspect-square",
+                )}
                 aria-label={`View image ${i + 1} of ${images.length} full screen`}
               >
                 <Image
@@ -476,7 +495,7 @@ export function ProductView({ product, initialColour, collection, rail }: Props)
                   style={img.focus ? { objectPosition: img.focus } : undefined}
                 />
                 <span className="label-sm absolute bottom-4 left-4 text-ivory/70">
-                  {pad(i + 1)} — {img.view === "detail" ? "Detail" : img.view === "collar" ? "Collar & label" : img.view === "back" ? "Back" : "Front"}
+                  {pad(i + 1)} — {VIEW_LABELS[img.view ?? "front"]}
                 </span>
               </button>
             ))}

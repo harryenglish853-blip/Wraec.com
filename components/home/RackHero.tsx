@@ -5,12 +5,13 @@ import { useEffect, useState } from "react";
 import { introDelay } from "@/components/layout/IntroLoader";
 import { Rack } from "@/components/rack/Rack";
 import { TextLink } from "@/components/ui/Button";
-import { rackItems } from "@/lib/catalog";
+import { colourList, inWords, rackItems } from "@/lib/catalog";
 import { site } from "@/lib/site";
 import { useRegisterHeaderTone } from "@/lib/store/headerTone";
 import { EASE_LUXE } from "@/lib/utils";
 
 const items = rackItems();
+const GARMENTS = inWords(items.length).replace(/^./, (c) => c.toUpperCase());
 
 /** The homepage opens on the rack itself: the whole collection, hung in a row. */
 export function RackHero() {
@@ -48,7 +49,7 @@ export function RackHero() {
           </h1>
         </div>
         <p className="hidden max-w-xs text-right text-[0.8125rem] leading-relaxed text-graphite md:block">
-          Twelve garments in Noir and Loden, hung in a single row. Take your time.
+          {GARMENTS} garments in {colourList()}, hung in a single row. Take your time.
         </p>
       </motion.div>
 

@@ -47,6 +47,11 @@ const tones: Record<string, StageTone> = {
   "contour-wordmark-tee:black": tone("#d9d2c5", "#bdb4a3", "dark", "rgba(255,255,255,0.45)"),
   "yoke-wordmark-tee:olive": tone("#38381f", "#18180f", "light", "rgba(230,230,170,0.10)"),
   "aesc-contour-tee:olive": tone("#8e816d", "#62574a", "light", "rgba(255,240,215,0.18)"),
+  // Ecru pieces stand on deep, warm grounds so the undyed cloth glows.
+  "aesc-contour-tee:ecru": tone("#3e3128", "#1d1611", "light", "rgba(255,225,190,0.14)"),
+  "aesc-outline-tee:ecru": tone("#5b4734", "#2e2318", "light", "rgba(255,230,195,0.16)"),
+  "grand-wordmark-tee:ecru": tone("#222833", "#0f1218", "light", "rgba(220,225,240,0.10)"),
+  "colonnade-tee:ecru": tone("#3c3c25", "#1a1a10", "light", "rgba(235,235,190,0.12)"),
 };
 
 const words: Record<string, string> = {
@@ -60,6 +65,9 @@ const words: Record<string, string> = {
   "contour-wordmark-tee": "Contour",
   "yoke-wordmark-tee": "Yoke",
   "aesc-contour-tee": "Æsc",
+  "aesc-outline-tee": "Outline",
+  "grand-wordmark-tee": "Relief",
+  "colonnade-tee": "Colonnade",
 };
 
 const fallbackTone = tone("#efe9de", "#d9cfbe", "dark");

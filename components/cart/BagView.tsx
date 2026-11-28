@@ -4,6 +4,7 @@ import { LinkButton } from "@/components/ui/Button";
 import { CountrySelect } from "@/components/ui/CountrySelect";
 import { Price } from "@/components/ui/Price";
 import { TLink } from "@/components/ui/TLink";
+import { colourList, inWords, products } from "@/lib/catalog";
 import { useHydrated } from "@/lib/store/persistent";
 import { deliveryText, dutiesText } from "@/lib/markets";
 import { useCart, useShipTo } from "@/lib/store/shop";
@@ -21,7 +22,7 @@ export function BagView() {
     return (
       <div className="py-10">
         <p className="font-serif text-3xl">Your bag is empty.</p>
-        <p className="mt-4 max-w-md text-[0.9375rem] text-graphite">Begin with Collection 001 — ten pieces in Noir and Loden.</p>
+        <p className="mt-4 max-w-md text-[0.9375rem] text-graphite">Begin with Collection 001 — {inWords(products.length)} pieces in {colourList()}.</p>
         <div className="mt-10 flex flex-wrap gap-4">
           <LinkButton href="/collections/ready-to-wear">Discover the Collection</LinkButton>
           <LinkButton href="/wishlist" variant="outline-dark">
