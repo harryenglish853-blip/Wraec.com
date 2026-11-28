@@ -1,1 +1,64 @@
-# Wraec.com
+# Wræc — Maison · Collection 001
+
+The website of the House of Wræc: a cinematic, editorial luxury storefront built with
+**Next.js 16 (App Router, Cache Components)**, **React 19**, **TypeScript**, **Tailwind CSS v4**,
+**Motion** (Framer Motion) and **Lenis** smooth scrolling.
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+npm run lint
+```
+
+Deploy on Vercel with zero configuration. Add the environment variables below when the integrations are ready.
+
+## What's inside
+
+| Area | Where |
+| --- | --- |
+| Homepage — hero film, manifesto, editorial chapters, collections, house story, pinned Signature gallery, craft, closing campaign + newsletter | `app/page.tsx`, `components/home/*` |
+| Collections (live + forthcoming divisions) with colour / line filters and sorting | `app/collections/*`, `components/collection/*` |
+| Product pages — gallery, lightbox, colours, sizes, size guide, add to bag, wishlist, details, related | `app/products/[slug]`, `components/product/*` |
+| Bag drawer + bag page, wishlist, preview accounts, search overlay + page, currency selector | `components/cart`, `components/account`, `components/layout` |
+| The House, Contact, Shipping & Returns, Privacy, Terms, 404 | `app/house`, `app/contact`, `app/client-services`, `app/legal` |
+| Intro loader, page-curtain transitions, reveals, parallax | `components/layout/IntroLoader.tsx`, `components/motion/*` |
+| SEO — metadata, Open Graph image, JSON-LD, sitemap, robots, manifest | `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts` |
+
+## Catalogue
+
+All product data lives in `lib/catalog/`:
+
+- `products.ts` — every piece: name, line, EUR base price, sizes, colour variants with images, copy, materials, care.
+- `collections.ts` — curated collections (a filter over products) with their own hero, tone and copy. Set `status: "forthcoming"` for an atelier preview with a register-interest form.
+- `divisions.ts` — ready-to-wear, leather goods, accessories, watches, fine jewellery, fragrance, home. New divisions launch by adding products and publishing a collection — no layout changes.
+- `colours.ts` — colour names (Noir, Loden), lines (Signature Æ, Maison, Atelier) and the size chart.
+
+Market prices for USD / GBP / CHF / JPY / AED are derived from the EUR base in `lib/currency.ts`; replace them with
+per-market price lists before launch.
+
+### Imagery
+
+- `public/media/products/` — the house's product photography, plus detail and collar crops generated from it.
+- `public/media/textures/` — leather and antique-gold textures generated for the forthcoming divisions.
+- After adding or replacing images, update `lib/catalog/media-sizes.ts` (intrinsic width/height of each file).
+- **Campaign film:** set `site.campaign.heroVideo` in `lib/site.ts` (e.g. `/media/campaign/hero.mp4`) to replace the hero slideshow.
+
+## Integrations — what is connected and what is not
+
+Nothing on the site pretends to be connected. Each integration point is isolated and documented:
+
+| Feature | Status without configuration | To connect |
+| --- | --- | --- |
+| **Checkout / payments** | `/api/checkout` returns *not configured*; the bag offers to send the order to a client advisor instead. | Set `STRIPE_SECRET_KEY`. The route creates a Stripe Checkout session, recalculating all prices server-side. Success returns to `/checkout/success`. |
+| **Newsletter & register interest** | In development, sign-ups succeed with a visible *preview* note. In production, visitors are told the list opens shortly. | Set `NEWSLETTER_WEBHOOK_URL` — each sign-up is POSTed as JSON. |
+| **Contact form** | Same behaviour as the newsletter. | Set `CONTACT_WEBHOOK_URL`. |
+| **Customer accounts** | *Preview accounts*: profile kept in the visitor's browser only, no password, clearly labelled. | Replace `useAccount` in `lib/store/shop.ts` and `components/account/AccountView.tsx` with your auth provider (Auth.js, Clerk, Shopify Customer Accounts…). |
+| **Inventory & orders** | Static catalogue in `lib/catalog`. | Swap the catalogue functions in `lib/catalog/index.ts` for your commerce backend (Shopify Storefront API, Medusa, Commerce Layer…). |
+| **Bag, wishlist, currency** | Fully functional, stored in the visitor's browser. | Optionally sync to the backend once accounts exist. |
+
+## Before launch — content to confirm
+
+Product copy, materials, prices, the size chart, shipping timings and the legal pages are well-formed **drafts**.
+Confirm them against production specifications and have the Privacy Policy and Terms reviewed for each market.
+Check that `client.services@wraec.com` (in `lib/site.ts`) is a live inbox.
