@@ -1,0 +1,11 @@
+/* Prototype stylesheet: the site's own styles plus the fonts next/font provides on the real site. */
+@import "../app/globals.css";
+@source "../app";
+@source "../components";
+@source "../lib";
+@source "./";
+
+:root {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-text: "Jost", "Helvetica Neue", Arial, sans-serif;
+}

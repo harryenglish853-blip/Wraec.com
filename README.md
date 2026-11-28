@@ -13,6 +13,14 @@ npm run lint
 
 Deploy on Vercel with zero configuration. Add the environment variables below when the integrations are ready.
 
+## Hosted prototype
+
+`npm run prototype` builds a self-contained, client-side version of the site into `prototype/dist`
+(the same components, with Next.js routing, links and images swapped for small in-page stand-ins in
+`prototype/shims`). Views are addressed by plain hashes — `#p-grand-aesc-tee`, `#c-women--olive`,
+`#house` — and the API routes answer as they would before integrations are connected. It is for
+reviewing the experience on any device; production is the Next.js app.
+
 ## What's inside
 
 | Area | Where |
