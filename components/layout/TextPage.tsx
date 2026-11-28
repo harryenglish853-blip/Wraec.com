@@ -52,7 +52,8 @@ export function TextPage({
         <div className="space-y-16 md:col-span-7 md:col-start-5">
           {sections.map((s) => (
             <section key={s.id} id={s.id} className="scroll-mt-28">
-              <Reveal>
+              {/* Long sections: reveal as soon as any part enters, or they could never reach a fraction of the screen. */}
+              <Reveal amount={0.01} y={18}>
                 <h2 className="font-serif text-3xl md:text-4xl">{s.title}</h2>
                 <div className="prose-luxe mt-6 space-y-4 text-[0.9375rem] leading-[1.8] text-graphite">{s.body}</div>
               </Reveal>

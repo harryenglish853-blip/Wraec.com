@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { Button, LinkButton } from "@/components/ui/Button";
-import { CurrencySelect } from "@/components/ui/CurrencySelect";
+import { CountrySelect } from "@/components/ui/CountrySelect";
 import { TLink } from "@/components/ui/TLink";
 import { createStore, useHydrated, useStore } from "@/lib/store/persistent";
 import { useAccount, useCart, useWishlist } from "@/lib/store/shop";
@@ -216,7 +216,7 @@ function Dashboard({ account }: { account: Account }) {
             />
             Letters from the house
           </label>
-          <CurrencySelect className="mt-8 text-ink" label="Currency" />
+          <CountrySelect className="mt-8 text-ink" label="Ship to" />
         </section>
       </div>
     </div>

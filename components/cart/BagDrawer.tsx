@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { LinkButton } from "@/components/ui/Button";
 import { Money } from "@/components/ui/Price";
+import { DeliveryNote } from "@/components/ui/DeliveryNote";
 import { TLink } from "@/components/ui/TLink";
 import { useHydrated } from "@/lib/store/persistent";
 import { clearAdded, useCart, useCurrency, useLastAdded, useOverlay } from "@/lib/store/shop";
@@ -118,9 +119,7 @@ export function BagDrawer() {
                   <span className="eyebrow">Subtotal</span>
                   <Money amount={cart.subtotal(currency)} className="font-serif text-2xl" />
                 </div>
-                <p className="mt-2 text-[0.8125rem] text-graphite">
-                  Complimentary express shipping and returns. Duties calculated at checkout.
-                </p>
+                <DeliveryNote className="mt-2 text-[0.8125rem] text-graphite" />
                 <CheckoutButton className="mt-6" />
                 <TLink href="/bag" className="eyebrow link-static mx-auto mt-5 block w-fit">
                   View Bag

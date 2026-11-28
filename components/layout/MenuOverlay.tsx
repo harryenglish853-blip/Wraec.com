@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { CurrencySelect } from "@/components/ui/CurrencySelect";
+import { CountrySelect } from "@/components/ui/CountrySelect";
 import { TLink } from "@/components/ui/TLink";
 import { menuNav, site } from "@/lib/site";
 import { useOverlay } from "@/lib/store/shop";
@@ -84,7 +84,7 @@ export function MenuOverlay() {
                     </li>
                   ))}
                 </ul>
-                <CurrencySelect className="text-ivory" label="Ship to" />
+                <CountrySelect className="text-ivory" label="Ship to" />
               </motion.div>
             </div>
 

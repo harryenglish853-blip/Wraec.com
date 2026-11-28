@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { Destinations } from "@/components/layout/Destinations";
 import { TextPage } from "@/components/layout/TextPage";
 import { TLink } from "@/components/ui/TLink";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Shipping & Returns",
-  description: "Complimentary express shipping, duties, delivery times and complimentary returns from the House of Wræc.",
+  description: "Complimentary express delivery to the United States, Canada, Europe and Asia — delivery times, duties and complimentary returns.",
   alternates: { canonical: "/client-services/shipping-returns" },
 };
 
@@ -20,16 +21,16 @@ export default function ShippingReturnsPage() {
       sections={[
         {
           id: "delivery",
-          title: "Delivery",
+          title: "Where we deliver",
           body: (
             <>
-              <p>Shipping is complimentary on every order. Orders are prepared within one to two business days and dispatched by express courier with full tracking.</p>
-              <ul>
-                <li>Europe and the United Kingdom: 2–4 business days</li>
-                <li>United States and Canada: 3–5 business days</li>
-                <li>Middle East and Asia-Pacific: 3–6 business days</li>
-              </ul>
-              <p>A signature is required on delivery. You will receive a confirmation with tracking details as soon as your order leaves the atelier.</p>
+              <p>
+                The house delivers to <strong>the United States, Canada, Europe and Asia</strong>. Delivery is complimentary on every order. Orders are prepared within one to two business days and dispatched by express courier with full tracking; a signature is required on delivery.
+              </p>
+              <p>
+                Choose your destination under “Ship to” — prices, currency and delivery times follow it, and checkout delivers only to that country. If your country is not listed, a <TLink href="/contact">client advisor</TLink> will gladly help.
+              </p>
+              <Destinations />
             </>
           ),
         },
@@ -37,7 +38,10 @@ export default function ShippingReturnsPage() {
           id: "duties",
           title: "Duties & taxes",
           body: (
-            <p>Prices include VAT where applicable within the European Union. For destinations outside the EU, duties and import taxes are calculated and displayed at checkout so that nothing further is due on delivery.</p>
+            <>
+              <p>Within the European Union, prices include VAT and no customs duties apply.</p>
+              <p>For every other destination — the United States, Canada, the United Kingdom, Switzerland, Norway, Iceland and Asia — duties, import taxes and local sales taxes are calculated and settled at checkout, so nothing further is due when your order arrives.</p>
+            </>
           ),
         },
         {

@@ -1,4 +1,4 @@
-import { CurrencySelect } from "@/components/ui/CurrencySelect";
+import { CountrySelect } from "@/components/ui/CountrySelect";
 import { TLink } from "@/components/ui/TLink";
 import { footerNav, site } from "@/lib/site";
 import { FooterNewsletter } from "./FooterNewsletter";
@@ -33,7 +33,10 @@ export function Footer() {
         ))}
         <div className="md:col-span-2">
           <h2 className="eyebrow text-champagne">Region</h2>
-          <CurrencySelect className="mt-6 text-ivory" label="Ship to" stacked />
+          <CountrySelect className="mt-6 max-w-full text-ivory" label="Ship to" stacked />
+          <p className="mt-4 max-w-[14rem] text-[0.75rem] leading-relaxed text-ivory/45">
+            Delivering to North America, Europe and Asia.
+          </p>
         </div>
       </div>
 

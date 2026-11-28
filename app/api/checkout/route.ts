@@ -1,43 +1,58 @@
 import { NextResponse } from "next/server";
 import { allSizes, colours, getProduct, getVariant, hasColour } from "@/lib/catalog";
 import type { ColourKey, Size } from "@/lib/catalog";
-import { isCurrency, markets, priceIn } from "@/lib/currency";
+import { currencies, priceIn } from "@/lib/currency";
+import { deliveryText, getShipCountry } from "@/lib/markets";
+import type { ShipCountry } from "@/lib/markets";
 import { MAX_QTY } from "@/lib/store/limits";
 
 /**
  * INTEGRATION POINT — Stripe Checkout.
  *
  * Set STRIPE_SECRET_KEY (and NEXT_PUBLIC_SITE_URL) to create real hosted
- * checkout sessions. Prices are always recalculated here from the catalogue;
- * the client only sends product references and quantities.
+ * checkout sessions. Each session is locked to the visitor's delivery
+ * country: prices are recalculated here in that country's currency, the
+ * shipping address must be in that country, and the complimentary express
+ * delivery option carries that destination's delivery estimate.
+ *
+ * Optional: STRIPE_AUTOMATIC_TAX=true turns on Stripe Tax (VAT, GST, sales
+ * tax) — register for tax in each market in the Stripe dashboard first.
+ * Prices are treated as tax-inclusive in Europe and tax-exclusive elsewhere.
+ * Import duties outside the EU need a duty-paid (DDP) shipping or cross-border
+ * provider; see README → Integrations.
  */
 
 type Line = { slug: string; colour: ColourKey; size: Size; qty: number };
+type Order = { country: ShipCountry; lines: Line[] };
 
-const SHIPPING_COUNTRIES = ["AE", "AT", "AU", "BE", "CA", "CH", "DE", "DK", "ES", "FI", "FR", "GB", "HK", "IE", "IT", "JP", "KR", "LU", "NL", "NO", "PT", "SA", "SE", "SG", "US"];
-
-function parse(body: unknown): { currency: keyof typeof markets; lines: Line[] } | null {
-  if (!body || typeof body !== "object") return null;
-  const { currency, lines } = body as { currency?: unknown; lines?: unknown };
-  if (!isCurrency(currency) || !Array.isArray(lines) || lines.length === 0 || lines.length > 20) return null;
+function parse(body: unknown): Order | { error: string; message: string } {
+  const invalid = { error: "invalid_order", message: "Your bag could not be read. Please refresh and try again." };
+  if (!body || typeof body !== "object") return invalid;
+  const { country: code, lines } = body as { country?: unknown; lines?: unknown };
+  const country = getShipCountry(code);
+  if (!country) {
+    return {
+      error: "unsupported_country",
+      message: "We do not yet deliver to this destination. Please choose a country in North America, Europe or Asia.",
+    };
+  }
+  if (!Array.isArray(lines) || lines.length === 0 || lines.length > 20) return invalid;
   const parsed: Line[] = [];
   for (const raw of lines) {
     const { slug, colour, size, qty } = (raw ?? {}) as Record<string, unknown>;
-    if (typeof slug !== "string" || typeof colour !== "string" || typeof size !== "string") return null;
+    if (typeof slug !== "string" || typeof colour !== "string" || typeof size !== "string") return invalid;
     const product = getProduct(slug);
-    if (!product || !hasColour(product, colour as ColourKey) || !allSizes.includes(size as Size)) return null;
+    if (!product || !hasColour(product, colour as ColourKey) || !allSizes.includes(size as Size)) return invalid;
     const q = Number(qty);
-    if (!Number.isInteger(q) || q < 1 || q > MAX_QTY) return null;
+    if (!Number.isInteger(q) || q < 1 || q > MAX_QTY) return invalid;
     parsed.push({ slug, colour: colour as ColourKey, size: size as Size, qty: q });
   }
-  return { currency, lines: parsed };
+  return { country, lines: parsed };
 }
 
 export async function POST(request: Request) {
   const order = parse(await request.json().catch(() => null));
-  if (!order) {
-    return NextResponse.json({ error: "invalid_order", message: "Your bag could not be read. Please refresh and try again." }, { status: 400 });
-  }
+  if ("error" in order) return NextResponse.json(order, { status: 400 });
 
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) {
@@ -50,28 +65,50 @@ export async function POST(request: Request) {
     );
   }
 
+  const { country } = order;
+  const currency = country.currency;
+  const minor = currencies[currency].minor;
+  const automaticTax = process.env.STRIPE_AUTOMATIC_TAX === "true";
   const origin = process.env.NEXT_PUBLIC_SITE_URL ?? new URL(request.url).origin;
-  const market = markets[order.currency];
+
   const form = new URLSearchParams();
   form.set("mode", "payment");
+  form.set("locale", "auto");
   form.set("success_url", `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`);
   form.set("cancel_url", `${origin}/bag`);
   form.set("billing_address_collection", "required");
   form.set("phone_number_collection[enabled]", "true");
-  SHIPPING_COUNTRIES.forEach((c, i) => form.set(`shipping_address_collection[allowed_countries][${i}]`, c));
+  form.set("shipping_address_collection[allowed_countries][0]", country.code);
+  form.set("metadata[delivery_country]", country.code);
+
+  const rate = "shipping_options[0][shipping_rate_data]";
+  form.set(`${rate}[type]`, "fixed_amount");
+  form.set(`${rate}[fixed_amount][amount]`, "0");
+  form.set(`${rate}[fixed_amount][currency]`, currency.toLowerCase());
+  form.set(`${rate}[display_name]`, `Complimentary express delivery — ${deliveryText(country)}`);
+  form.set(`${rate}[delivery_estimate][minimum][unit]`, "business_day");
+  form.set(`${rate}[delivery_estimate][minimum][value]`, String(country.delivery[0]));
+  form.set(`${rate}[delivery_estimate][maximum][unit]`, "business_day");
+  form.set(`${rate}[delivery_estimate][maximum][value]`, String(country.delivery[1]));
+
+  if (automaticTax) {
+    form.set("automatic_tax[enabled]", "true");
+    form.set(`${rate}[tax_behavior]`, country.region === "europe" ? "inclusive" : "exclusive");
+  }
 
   order.lines.forEach((line, i) => {
     const product = getProduct(line.slug)!;
     const variant = getVariant(product, line.colour);
-    const unit = priceIn(product.priceEUR, order.currency) * market.minor;
+    const unit = priceIn(product.priceEUR, currency) * minor;
     const p = `line_items[${i}]`;
     form.set(`${p}[quantity]`, String(line.qty));
-    form.set(`${p}[price_data][currency]`, order.currency.toLowerCase());
+    form.set(`${p}[price_data][currency]`, currency.toLowerCase());
     form.set(`${p}[price_data][unit_amount]`, String(Math.round(unit)));
     form.set(`${p}[price_data][product_data][name]`, `${product.name} — ${colours[line.colour].name}, ${line.size}`);
     form.set(`${p}[price_data][product_data][images][0]`, `${origin}${variant.images[0].src}`);
     form.set(`${p}[price_data][product_data][metadata][sku]`, variant.sku);
     form.set(`${p}[price_data][product_data][metadata][size]`, line.size);
+    if (automaticTax) form.set(`${p}[price_data][tax_behavior]`, country.region === "europe" ? "inclusive" : "exclusive");
   });
 
   try {

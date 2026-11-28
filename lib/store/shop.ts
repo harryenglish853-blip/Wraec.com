@@ -3,8 +3,9 @@
 import { useCallback, useMemo } from "react";
 import { allSizes, getProduct, getVariant, hasColour } from "@/lib/catalog";
 import type { ColourKey, Product, Size } from "@/lib/catalog";
-import { DEFAULT_CURRENCY, isCurrency, priceIn } from "@/lib/currency";
+import { priceIn } from "@/lib/currency";
 import type { CurrencyCode } from "@/lib/currency";
+import { DEFAULT_COUNTRY, detectCountry, getShipCountry, isShippable } from "@/lib/markets";
 import { createStore, useStore } from "./persistent";
 
 /* ------------------------------------------------------------------ Bag */
@@ -109,15 +110,33 @@ export function useWishlist() {
   };
 }
 
-/* ------------------------------------------------------------- Currency */
+/* ------------------------------------------------------ Ship to / currency */
 
-const currencyStore = createStore<CurrencyCode>(DEFAULT_CURRENCY, "wraec.currency.v1", (raw) =>
-  isCurrency(raw) ? raw : DEFAULT_CURRENCY,
+const COUNTRY_KEY = "wraec.country.v1";
+const countryStore = createStore<string>(DEFAULT_COUNTRY, COUNTRY_KEY, (raw) =>
+  isShippable(raw) ? raw.toUpperCase() : DEFAULT_COUNTRY,
 );
 
+/** The delivery destination. It sets the currency, prices, delivery estimate and checkout country. */
+export function useShipTo() {
+  const code = useStore(countryStore);
+  const country = getShipCountry(code) ?? getShipCountry(DEFAULT_COUNTRY)!;
+  return { country, setCountry: (c: string) => isShippable(c) && countryStore.set(c.toUpperCase()) };
+}
+
 export function useCurrency() {
-  const currency = useStore(currencyStore);
-  return { currency, setCurrency: (c: CurrencyCode) => currencyStore.set(c) };
+  return { currency: useShipTo().country.currency };
+}
+
+/** First visit: guess the destination from the edge geo cookie or the browser's languages. */
+export function bootShipTo() {
+  try {
+    if (window.localStorage.getItem(COUNTRY_KEY)) return;
+  } catch {
+    /* storage unavailable — still apply the guess for this visit */
+  }
+  const guess = detectCountry(document.cookie, navigator.languages ?? [navigator.language]);
+  if (guess && guess !== countryStore.get()) countryStore.set(guess);
 }
 
 /* -------------------------------------------------------------- Account */

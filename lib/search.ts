@@ -7,7 +7,7 @@ export type PageHit = { title: string; href: string; description: string };
 
 const pages: (PageHit & { keywords: string })[] = [
   { title: "The House", href: "/house", description: "Philosophy, name and heritage", keywords: "about house story heritage history philosophy name meaning wraec aesc" },
-  { title: "Shipping & Returns", href: "/client-services/shipping-returns", description: "Delivery, duties and returns", keywords: "shipping delivery returns refund exchange duties customs" },
+  { title: "Shipping & Returns", href: "/client-services/shipping-returns", description: "Delivery, duties and returns", keywords: "shipping delivery returns refund exchange duties customs international countries united states usa canada europe asia japan korea china hong kong singapore uk" },
   { title: "Contact", href: "/contact", description: "Speak with a client advisor", keywords: "contact help advisor email appointment client services support" },
   { title: "Privacy Policy", href: "/legal/privacy", description: "How we care for your data", keywords: "privacy data cookies gdpr" },
   { title: "Terms & Conditions", href: "/legal/terms", description: "Terms of sale and use", keywords: "terms conditions legal sale" },

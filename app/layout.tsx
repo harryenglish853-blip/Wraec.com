@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { IntroLoader, introScript } from "@/components/layout/IntroLoader";
 import { MenuOverlay } from "@/components/layout/MenuOverlay";
 import { SearchOverlay } from "@/components/layout/SearchOverlay";
+import { ShipToBoot } from "@/components/layout/ShipToBoot";
 import { PageCurtain } from "@/components/motion/PageTransition";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { site } from "@/lib/site";
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Providers>
           <IntroLoader />
           <SmoothScroll />
+          <ShipToBoot />
           <Header />
           <MenuOverlay />
           <SearchOverlay />

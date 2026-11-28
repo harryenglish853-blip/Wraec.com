@@ -1,17 +1,19 @@
 "use client";
 
 import { LinkButton } from "@/components/ui/Button";
-import { CurrencySelect } from "@/components/ui/CurrencySelect";
+import { CountrySelect } from "@/components/ui/CountrySelect";
 import { Money } from "@/components/ui/Price";
 import { TLink } from "@/components/ui/TLink";
 import { useHydrated } from "@/lib/store/persistent";
-import { useCart, useCurrency } from "@/lib/store/shop";
+import { deliveryText, dutiesText } from "@/lib/markets";
+import { useCart, useCurrency, useShipTo } from "@/lib/store/shop";
 import { BagLine } from "./BagLine";
 import { CheckoutButton } from "./CheckoutButton";
 
 export function BagView() {
   const cart = useCart();
   const { currency } = useCurrency();
+  const { country } = useShipTo();
   const hydrated = useHydrated();
 
   if (!hydrated) return <div className="min-h-[40vh]" aria-busy="true" />;
@@ -52,13 +54,17 @@ export function BagView() {
                 <Money amount={subtotal} />
               </dd>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-graphite">Express shipping</dt>
-              <dd>Complimentary</dd>
+            <div className="flex justify-between gap-6">
+              <dt className="text-graphite">Express delivery to {country.name}</dt>
+              <dd className="shrink-0">Complimentary</dd>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-6">
+              <dt className="text-graphite">Arrives in</dt>
+              <dd className="shrink-0">{deliveryText(country)}</dd>
+            </div>
+            <div className="flex justify-between gap-6">
               <dt className="text-graphite">Duties & taxes</dt>
-              <dd className="text-graphite">Calculated at checkout</dd>
+              <dd className="text-right text-graphite">{country.eu ? "VAT included" : "Settled at checkout"}</dd>
             </div>
             <div className="flex items-baseline justify-between border-t border-ink/15 pt-5">
               <dt className="eyebrow">Total</dt>
@@ -68,8 +74,9 @@ export function BagView() {
             </div>
           </dl>
           <CheckoutButton className="mt-8" />
-          <CurrencySelect className="mt-8 text-ink" label="Currency" />
-          <p className="mt-6 text-[0.75rem] leading-relaxed text-graphite">
+          <CountrySelect className="mt-8 max-w-full text-ink" label="Delivering to" />
+          <p className="mt-4 text-[0.75rem] leading-relaxed text-graphite">{dutiesText(country)}</p>
+          <p className="mt-3 text-[0.75rem] leading-relaxed text-graphite">
             Complimentary returns within 30 days.{" "}
             <TLink href="/client-services/shipping-returns" className="underline underline-offset-2">
               Shipping & Returns

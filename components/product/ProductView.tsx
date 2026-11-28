@@ -12,6 +12,7 @@ import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
 import { Price } from "@/components/ui/Price";
 import { TLink } from "@/components/ui/TLink";
+import { DeliveryNote } from "@/components/ui/DeliveryNote";
 import { WishlistButton } from "@/components/ui/WishlistButton";
 import { colours, cutoutFor, getProduct, getVariant, hasColour, lines, stageTone, stageWord } from "@/lib/catalog";
 import type { ColourKey, Product, Size } from "@/lib/catalog";
@@ -416,7 +417,7 @@ export function ProductView({ product, initialColour, collection, rail }: Props)
                   <WishlistButton slug={product.slug} colour={colour} name={product.name} />
                 </div>
               </div>
-              <p className={cn("mt-5 text-[0.8125rem]", muted)}>Complimentary express shipping and returns.</p>
+              <DeliveryNote className={cn("mt-5 text-[0.8125rem]", muted)} />
             </motion.div>
           </div>
         </div>
