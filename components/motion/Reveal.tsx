@@ -60,7 +60,7 @@ export function RevealText({ text, as = "h2", className, delay = 0, stagger = 0.
     >
       {words.map((word, i) => (
         <Fragment key={`${word}-${i}`}>
-          <span aria-hidden className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
+          <span aria-hidden className="-mb-[0.24em] inline-block overflow-hidden pb-[0.24em] align-bottom">
             <motion.span
               className="inline-block will-change-transform"
               variants={{
