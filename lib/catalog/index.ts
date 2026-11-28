@@ -8,6 +8,8 @@ export * from "./types";
 export { colours, lines, collections, divisions, products };
 export { allSizes, sizeChart } from "./colours";
 export { textures } from "./media";
+export { cutoutFor, stageTone, stageWord } from "./stage";
+export type { Cutout, StageTone } from "./stage";
 
 export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
@@ -52,4 +54,26 @@ export function lineName(product: Product) {
 
 export function colourName(key: ColourKey) {
   return colours[key].name;
+}
+
+/** Every garment on the rail: one entry per colour of each piece, in house order. */
+export function rackItems(list: Product[] = products, colour?: ColourKey | null, preserveOrder = false) {
+  const ordered = preserveOrder ? list : [...list].sort((a, b) => a.rank - b.rank);
+  return ordered.flatMap((product) =>
+      product.variants
+        .filter((v) => !colour || v.colour === colour)
+        .map((v) => ({ product, colour: v.colour, key: `${product.slug}:${v.colour}` })),
+    );
+}
+
+/** Neighbouring pieces along the rail, for the product stage. */
+export function railNeighbours(product: Product) {
+  const ordered = [...products].sort((a, b) => a.rank - b.rank);
+  const i = ordered.findIndex((p) => p.slug === product.slug);
+  return {
+    prev: ordered[(i - 1 + ordered.length) % ordered.length],
+    next: ordered[(i + 1) % ordered.length],
+    index: i,
+    total: ordered.length,
+  };
 }

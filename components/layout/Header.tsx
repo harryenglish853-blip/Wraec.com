@@ -7,14 +7,10 @@ import { useState } from "react";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { TLink } from "@/components/ui/TLink";
 import { primaryNav } from "@/lib/site";
+import { useHeaderTone } from "@/lib/store/headerTone";
 import { useHydrated } from "@/lib/store/persistent";
 import { useCart, useOverlay, useWishlist } from "@/lib/store/shop";
 import { cn, EASE_LUXE } from "@/lib/utils";
-
-/** Routes that open on a dark, full-bleed hero — the header floats over them. */
-function hasDarkHero(pathname: string) {
-  return pathname === "/" || pathname === "/house" || /^\/collections\/[^/]+$/.test(pathname);
-}
 
 export function Header() {
   const pathname = usePathname();
@@ -32,9 +28,10 @@ export function Header() {
     if (Math.abs(y - prev) > 4) setHidden(y > prev && y > 240);
   });
 
+  const heroTone = useHeaderTone();
   const menuOpen = overlay === "menu";
-  const floating = hasDarkHero(pathname) && atTop && overlay !== "search";
-  const light = floating || menuOpen;
+  const floating = heroTone !== null && atTop && overlay !== "search";
+  const light = menuOpen || (floating && heroTone === "light");
   const bagCount = hydrated ? cart.count : 0;
   const wishCount = hydrated ? wishlist.count : 0;
 

@@ -17,7 +17,9 @@ Deploy on Vercel with zero configuration. Add the environment variables below wh
 
 | Area | Where |
 | --- | --- |
-| Homepage — hero film, manifesto, editorial chapters, collections, house story, pinned Signature gallery, craft, closing campaign + newsletter | `app/page.tsx`, `components/home/*` |
+| **The Rack** — the collection cut out and hung on one rail: drag / swipe / sideways-scroll to travel, garments swing with the rail and turn under the cursor | `components/rack/*`, `components/home/RackHero.tsx` |
+| **Product stages** — each piece on its own coloured stage with its word set large behind it; travel along the rail with ← →, the arrows, the neighbouring garments or a swipe | `components/product/ProductView.tsx`, `lib/catalog/stage.ts` |
+| Homepage — rack, manifesto, campaign film, editorial chapters, collections, house story, pinned Signature gallery, craft, closing campaign + newsletter | `app/page.tsx`, `components/home/*` |
 | Collections (live + forthcoming divisions) with colour / line filters and sorting | `app/collections/*`, `components/collection/*` |
 | Product pages — gallery, lightbox, colours, sizes, size guide, add to bag, wishlist, details, related | `app/products/[slug]`, `components/product/*` |
 | Bag drawer + bag page, wishlist, preview accounts, search overlay + page, currency selector | `components/cart`, `components/account`, `components/layout` |
@@ -36,6 +38,19 @@ All product data lives in `lib/catalog/`:
 
 Market prices for USD / GBP / CHF / JPY / AED are derived from the EUR base in `lib/currency.ts`; replace them with
 per-market price lists before launch.
+
+### The Rack — garment cutouts
+
+Each colourway has a transparent cutout in `public/media/cutouts/` (background removed with the ISNet model,
+soft studio shadow baked in). To hang a new piece:
+
+```bash
+pip install "rembg[cpu]"
+python scripts/cutout.py path/to/studio-photo.png <product-slug> <colour>
+```
+
+This writes `public/media/cutouts/<slug>-<colour>.webp` and regenerates `lib/catalog/cutout-meta.ts`
+(where the hanger hook meets the collar). Give the piece a stage colour and word in `lib/catalog/stage.ts`.
 
 ### Imagery
 

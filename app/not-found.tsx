@@ -1,8 +1,10 @@
+import { HeaderTone } from "@/components/layout/HeaderTone";
 import { LinkButton } from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
     <div className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink text-ivory">
+      <HeaderTone tone="light" />
       <span
         aria-hidden
         className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-serif text-[70vw] leading-none font-light text-ivory/[0.03] select-none md:text-[42vw]"

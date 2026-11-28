@@ -1,12 +1,13 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Grid2x2, GalleryHorizontal } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { ProductCard } from "@/components/product/ProductCard";
-import { colours, lines } from "@/lib/catalog";
+import { Rack } from "@/components/rack/Rack";
+import { colours, lines, rackItems } from "@/lib/catalog";
 import type { ColourKey, LineKey, Media, Product } from "@/lib/catalog";
 import { cn, EASE_LUXE } from "@/lib/utils";
 
@@ -23,6 +24,8 @@ type Props = {
   preferredColour?: ColourKey;
   editorial?: Media & { caption: string };
   initialColour?: ColourKey | null;
+  /** Word set behind the rack. */
+  word?: string;
 };
 
 function Chip({ active, onClick, children, swatch }: { active: boolean; onClick: () => void; children: React.ReactNode; swatch?: string }) {
@@ -47,11 +50,18 @@ export function CollectionBrowserWithParams(props: Omit<Props, "initialColour">)
   const params = useSearchParams();
   const c = params.get("colour");
   const initialColour = c === "black" || c === "olive" ? c : null;
-  return <CollectionBrowser key={initialColour ?? "all"} {...props} initialColour={initialColour} />;
+  return <CollectionBrowser {...props} initialColour={initialColour} />;
 }
 
-export function CollectionBrowser({ products, preferredColour, editorial, initialColour = null }: Props) {
+export function CollectionBrowser({ products, preferredColour, editorial, initialColour = null, word }: Props) {
   const [colour, setColour] = useState<ColourKey | null>(initialColour);
+  // Follow ?colour= when it changes from outside (e.g. a link to this page), without remounting.
+  const [seenInitial, setSeenInitial] = useState(initialColour);
+  if (initialColour !== seenInitial) {
+    setSeenInitial(initialColour);
+    setColour(initialColour);
+  }
+  const [view, setView] = useState<"rack" | "grid">("rack");
   const [line, setLine] = useState<LineKey | null>(null);
   const [sort, setSort] = useState<Sort>("featured");
 
@@ -111,7 +121,29 @@ export function CollectionBrowser({ products, preferredColour, editorial, initia
           )}
         </div>
         <div className="flex items-center justify-between gap-6">
-          <p className="label-sm text-stone" aria-live="polite">
+          <div className="flex items-center gap-1 border border-ink/15 p-1" role="group" aria-label="View">
+            {(
+              [
+                ["rack", "Rack", GalleryHorizontal],
+                ["grid", "Grid", Grid2x2],
+              ] as const
+            ).map(([v, label, Icon]) => (
+              <button
+                key={v}
+                type="button"
+                aria-pressed={view === v}
+                onClick={() => setView(v)}
+                className={cn(
+                  "label-sm flex items-center gap-2 px-3 py-1.5 transition-colors duration-500",
+                  view === v ? "bg-ink text-ivory" : "text-ink/60 hover:text-ink",
+                )}
+              >
+                <Icon className="size-3.5" strokeWidth={1.25} aria-hidden />
+                {label}
+              </button>
+            ))}
+          </div>
+          <p className="label-sm whitespace-nowrap text-stone" aria-live="polite">
             {visible.length} {visible.length === 1 ? "piece" : "pieces"}
           </p>
           <label className="relative flex items-center gap-3">
@@ -145,6 +177,10 @@ export function CollectionBrowser({ products, preferredColour, editorial, initia
           >
             Clear filters
           </button>
+        </div>
+      ) : view === "rack" ? (
+        <div className="-mx-5 mt-12 md:-mx-10 md:mt-16 xl:-mx-14">
+          <Rack key={`${colour ?? "all"}-${line ?? "all"}-${sort}`} items={rackItems(visible, colour, true)} word={word} />
         </div>
       ) : (
         <motion.div layout className="mt-12 grid grid-flow-row-dense grid-cols-2 gap-x-3 gap-y-14 sm:gap-x-5 md:mt-16 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-20">

@@ -2,9 +2,10 @@ import { CollectionsShowcase } from "@/components/home/CollectionsShowcase";
 import { Craft } from "@/components/home/Craft";
 import { ChapterLoden, ChapterNoir } from "@/components/home/Editorial";
 import { FinalCampaign } from "@/components/home/FinalCampaign";
-import { Hero } from "@/components/home/Hero";
+import { CampaignFilm } from "@/components/home/CampaignFilm";
 import { HouseStory } from "@/components/home/HouseStory";
 import { Manifesto } from "@/components/home/Manifesto";
+import { RackHero } from "@/components/home/RackHero";
 import { SignatureGallery } from "@/components/home/SignatureGallery";
 import { site } from "@/lib/site";
 
@@ -22,8 +23,9 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Hero />
+      <RackHero />
       <Manifesto />
+      <CampaignFilm />
       <ChapterNoir />
       <ChapterLoden />
       <CollectionsShowcase />

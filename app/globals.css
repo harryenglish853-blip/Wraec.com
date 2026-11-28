@@ -246,6 +246,16 @@ html[data-intro="seen"] .intro {
   }
 }
 
+@keyframes breathe {
+  0%,
+  100% {
+    transform: rotate(-0.45deg);
+  }
+  50% {
+    transform: rotate(0.45deg);
+  }
+}
+
 @keyframes grow {
   from {
     width: 0%;

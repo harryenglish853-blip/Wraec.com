@@ -4,12 +4,14 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { introDelay } from "@/components/layout/IntroLoader";
 import { RevealText } from "@/components/motion/Reveal";
+import { useRegisterHeaderTone } from "@/lib/store/headerTone";
 import { EASE_LUXE } from "@/lib/utils";
 
 /** A typographic hero: the monogram itself, drawn at architectural scale. */
 export function HouseHero() {
   const [ready, setReady] = useState(false);
   const ref = useRef<HTMLElement>(null);
+  useRegisterHeaderTone("light");
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const glyphY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
   const glyphScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);

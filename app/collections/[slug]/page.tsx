@@ -47,7 +47,12 @@ export default async function CollectionPage({ params }: PageProps<"/collections
 
   const items = productsForCollection(collection);
   const colourNames = [...new Set(items.flatMap((p) => p.variants.map((v) => colours[v.colour].name)))].join(" & ");
-  const browserProps = { products: items, preferredColour: collection.preferredColour, editorial: collection.editorial };
+  const browserProps = {
+    products: items,
+    preferredColour: collection.preferredColour,
+    editorial: collection.editorial,
+    word: collection.title.toUpperCase(),
+  };
 
   const jsonLd = {
     "@context": "https://schema.org",

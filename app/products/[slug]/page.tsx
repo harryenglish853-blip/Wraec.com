@@ -5,7 +5,7 @@ import { ParallaxImage } from "@/components/motion/ParallaxImage";
 import { Reveal, RevealText } from "@/components/motion/Reveal";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ProductView, ProductViewWithParams } from "@/components/product/ProductView";
-import { colours, getProduct, lines, primaryCollectionFor, products, relatedProducts } from "@/lib/catalog";
+import { colours, getProduct, lines, primaryCollectionFor, products, railNeighbours, relatedProducts } from "@/lib/catalog";
 import { site } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -38,6 +38,13 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   const c = primaryCollectionFor(product);
   const collection = c ? { title: c.title, href: `/collections/${c.slug}` } : undefined;
   const related = relatedProducts(product, 4);
+  const n = railNeighbours(product);
+  const rail = {
+    prev: { slug: n.prev.slug, name: n.prev.name },
+    next: { slug: n.next.slug, name: n.next.name },
+    index: n.index,
+    total: n.total,
+  };
   const variant = product.variants[0];
   const detail = variant.images.find((i) => i.view === "detail") ?? variant.images[0];
 
@@ -66,10 +73,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   };
 
   return (
-    <div className="bg-ivory pt-16 text-ink md:pt-20">
+    <div className="bg-ivory text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Suspense fallback={<ProductView product={product} initialColour={variant.colour} collection={collection} />}>
-        <ProductViewWithParams product={product} collection={collection} />
+      <Suspense fallback={<ProductView product={product} initialColour={variant.colour} collection={collection} rail={rail} />}>
+        <ProductViewWithParams product={product} collection={collection} rail={rail} />
       </Suspense>
 
       <section className="bg-ink text-ivory" aria-labelledby="craft-title">

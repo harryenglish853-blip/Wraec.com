@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { introDelay } from "@/components/layout/IntroLoader";
 import { RevealText } from "@/components/motion/Reveal";
+import { useRegisterHeaderTone } from "@/lib/store/headerTone";
 import type { CollectionTone, Media } from "@/lib/catalog";
 import { cn, EASE_CURTAIN, EASE_LUXE } from "@/lib/utils";
 
@@ -52,6 +53,7 @@ export function CollectionHero({
   meta: string;
 }) {
   const { ready, delay } = useEntrance();
+  useRegisterHeaderTone("light");
   return (
     <section className={cn("relative grid text-ivory md:min-h-[100svh] md:grid-cols-2", toneBg[tone])}>
       <div className="relative h-[68svh] overflow-hidden md:order-2 md:h-auto">
@@ -134,6 +136,7 @@ export function ForthcomingHero({
   season: string;
 }) {
   const { ready, delay } = useEntrance();
+  useRegisterHeaderTone("light");
   return (
     <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-ink text-ivory">
       <motion.div

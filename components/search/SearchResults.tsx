@@ -10,6 +10,12 @@ import { popularSearches, searchPages, searchProducts } from "@/lib/search";
 
 function Results({ initialQuery }: { initialQuery: string }) {
   const [query, setQuery] = useState(initialQuery);
+  // Follow ?q= when it changes from outside (e.g. the search overlay), without remounting.
+  const [seenInitial, setSeenInitial] = useState(initialQuery);
+  if (initialQuery !== seenInitial) {
+    setSeenInitial(initialQuery);
+    if (initialQuery.trim() !== query.trim()) setQuery(initialQuery);
+  }
   const deferred = useDeferredValue(query.trim());
   const hits = useMemo(() => searchProducts(deferred), [deferred]);
   const pages = useMemo(() => searchPages(deferred), [deferred]);
@@ -114,5 +120,5 @@ export function SearchResults({ initialQuery }: { initialQuery?: string }) {
 function SearchResultsFromParams() {
   const params = useSearchParams();
   const q = params.get("q") ?? "";
-  return <Results key={q} initialQuery={q} />;
+  return <Results initialQuery={q} />;
 }

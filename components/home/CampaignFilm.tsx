@@ -1,9 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion, useInView, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { introDelay } from "@/components/layout/IntroLoader";
 import { RevealText } from "@/components/motion/Reveal";
 import { LinkButton } from "@/components/ui/Button";
 import { TLink } from "@/components/ui/TLink";
@@ -39,25 +38,15 @@ const slides = [
 
 const SLIDE_MS = 7000;
 
-export function Hero() {
-  const [ready, setReady] = useState(false);
-  const [delay, setDelay] = useState(0.25);
+/** The campaign film: a slow, cinematic sequence through the collection. */
+export function CampaignFilm() {
   const [index, setIndex] = useState(0);
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "28%"]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-  const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-
-  useEffect(() => {
-    const d = introDelay();
-    // Start once the intro curtain has lifted (or immediately on repeat visits).
-    const t = window.setTimeout(() => {
-      setDelay(0);
-      setReady(true);
-    }, d * 1000);
-    return () => window.clearTimeout(t);
-  }, []);
+  const ready = useInView(ref, { once: true, amount: 0.35 });
+  const delay = 0;
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const contentY = useTransform(scrollYProgress, [0.5, 1], ["0%", "22%"]);
+  const mediaY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
 
   useEffect(() => {
     if (!ready || site.campaign.heroVideo) return;
@@ -68,8 +57,8 @@ export function Hero() {
   const slide = slides[index];
 
   return (
-    <section ref={ref} className="relative h-[100svh] min-h-[620px] overflow-hidden bg-ink text-ivory" aria-label="Collection 001 campaign">
-      <motion.div className="absolute inset-0" style={{ y: mediaY }}>
+    <section ref={ref} className="relative h-[100svh] min-h-[620px] overflow-hidden bg-ink text-ivory" aria-label="Collection 001 campaign film">
+      <motion.div className="absolute -inset-y-[10%] inset-x-0" style={{ y: mediaY }}>
         <motion.div
           className="absolute inset-0"
           initial={{ opacity: 0, scale: 1.12 }}
@@ -106,9 +95,7 @@ export function Hero() {
                     fill
                     sizes="100vw"
                     quality={90}
-                    preload={i === 0}
-                    fetchPriority={i === 0 ? "high" : "low"}
-                    className="object-cover brightness-[0.62]"
+                                        className="object-cover brightness-[0.62]"
                     style={{ objectPosition: s.focus }}
                   />
                 </div>
@@ -123,7 +110,7 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/60 to-transparent" />
 
-      <motion.div style={{ y: contentY, opacity: contentOpacity }} className="gutter relative flex h-full flex-col justify-end pb-10 md:pb-14">
+      <motion.div style={{ y: contentY }} className="gutter relative flex h-full flex-col justify-end pb-10 md:pb-14">
         <motion.p
           className="eyebrow text-champagne"
           initial={{ opacity: 0, y: 14 }}
@@ -134,7 +121,7 @@ export function Hero() {
         </motion.p>
 
         <RevealText
-          as="h1"
+          as="h2"
           text="Set Apart."
           play={ready}
           delay={delay + 0.35}
@@ -222,16 +209,6 @@ export function Hero() {
         </div>
       </motion.div>
 
-      <motion.div
-        aria-hidden
-        className="absolute bottom-0 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 pb-6 lg:flex"
-        initial={{ opacity: 0 }}
-        animate={ready ? { opacity: 1 } : {}}
-        transition={{ duration: 1.2, delay: delay + 1.8 }}
-      >
-        <span className="label-sm text-ivory/50">Scroll</span>
-        <span className="block h-10 w-px animate-[scroll-cue_2.4s_var(--ease-luxe)_infinite] bg-ivory/60" />
-      </motion.div>
     </section>
   );
 }
